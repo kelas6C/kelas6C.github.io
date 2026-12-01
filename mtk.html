@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>Latihan MTK - Kelas 6C MIS Munggur</title>
+<link rel="icon" type="image/jpeg" href="icon.jpg">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:linear-gradient(180deg,#eef7ff,#fff 50%,#f0fdf4);}
+.top{height:8px;background:linear-gradient(90deg,#2563eb,#7c3aed,#f59e0b,#16a34a)}
+.wrap{width:min(980px,92%);margin:auto} header{padding:24px 0 16px}
+.hero{background:#fff;border:2px solid #dbeafe;border-radius:26px;padding:20px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 28px rgba(37,99,235,.12)}
+.logo{width:78px;height:78px;object-fit:cover;border-radius:20px;border:4px solid #dbeafe}
+.fallback{width:78px;height:78px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:900;font-size:28px}
+h1{margin:0;font-size:clamp(25px,5vw,40px)} .sub{margin:7px 0 0;color:#64748b}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .badge{padding:7px 11px;border-radius:99px;background:#eff6ff;color:#1e40af;font-size:13px;font-weight:800;border:1px solid #bfdbfe}
+.badge.g{background:#f0fdf4;color:#166534;border-color:#bbf7d0} .intro{margin:16px 0;padding:16px 18px;background:#fff;border-left:6px solid #fbbf24;border-radius:18px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.progress-wrap{position:sticky;top:0;z-index:10;background:rgba(248,251,255,.95);backdrop-filter:blur(8px);padding:9px 0;border-bottom:1px solid #e2e8f0}
+.progress-info{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#64748b;margin-bottom:5px} .progress{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden} .bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:.25s}
+.section{margin:20px 0;background:#fff;border:2px solid #dbeafe;border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(37,99,235,.09)} .st{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:21px} .sn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.question{padding:17px 0;border-top:1px dashed #cbd5e1} .question:first-of-type{border-top:0} .q-title{font-weight:850;line-height:1.5;margin-bottom:12px} .q-number{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:7px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin:8px 0;border:1.5px solid #e2e8f0;border-radius:12px;cursor:pointer;transition:.15s;background:#fff}
+.option:hover{background:#f8fbff;border-color:#93c5fd} .option input{margin-top:4px;accent-color:#2563eb} .option.locked{cursor:not-allowed}
+.correct{background:#dcfce7!important;border-color:#22c55e!important;color:#166534} .wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b}
+.feedback{min-height:22px;margin-top:8px;font-weight:800;font-size:14px} .feedback.ok{color:#15803d} .feedback.no{color:#b91c1c}
+.fill-row{display:flex;gap:8px} .fill-input,textarea{width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:12px;font:inherit;outline:none} .fill-input:focus,textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}
+.lock-btn{border:0;border-radius:12px;padding:11px 15px;background:#2563eb;color:#fff;font-weight:900;cursor:pointer;white-space:nowrap} .lock-btn:disabled{background:#94a3b8;cursor:not-allowed}
+textarea{min-height:120px;resize:vertical} .essay-lock{margin-top:9px}
+.result{display:none;margin:20px 0 35px;padding:22px;border-radius:24px;background:#fff;border:2px solid #bbf7d0;box-shadow:0 10px 28px rgba(22,163,74,.1)} .result.show{display:block}
+.score{font-size:54px;font-weight:950;color:#16a34a;line-height:1;margin:8px 0} .muted{color:#64748b} footer{text-align:center;color:#64748b;padding:0 0 35px;font-size:13px}
+@media(max-width:600px){.hero{padding:16px;gap:12px}.logo,.fallback{width:62px;height:62px;border-radius:16px}.section{padding:14px}.fill-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header class="wrap">
+ <div class="hero">
+  <img class="logo" src="icon.jpg" alt="Ikon Kelas 6C" onerror="this.style.display='none';document.getElementById('fbLogo').style.display='grid'">
+  <div id="fbLogo" class="fallback" style="display:none">6C</div>
+  <div><h1>Latihan Matematika</h1><p class="sub">Kelas 6C • MIS Munggur</p>
+   <div class="badges"><span class="badge">Tahun Pelajaran 2026/2027</span><span class="badge">45 Soal</span><span class="badge g">Jawaban Sekali Kunci</span></div>
+  </div>
+ </div>
+ <div class="intro"><b>Materi dari catatan yang dikirim:</b> perkalian persen, pembagian dengan pecahan campuran, dan perkalian pecahan dengan bilangan bulat. Setiap jawaban yang sudah dikunci tidak dapat diubah.</div>
+</header>
+<div class="progress-wrap"><div class="wrap"><div class="progress-info"><span>Soal terkunci</span><span id="pt">0 / 45</span></div><div class="progress"><div id="bar" class="bar"></div></div></div></div>
+
+<main class="wrap">
+<section class="section"><h2 class="st"><span class="sn">A</span>Pilihan Ganda</h2><div class="question" id="qbox1">
+      <div class="q-title"><span class="q-number">1</span>Hasil dari 10% × 1.200 adalah ....</div>
+      <div class="options"><label class="option" data-q="1" data-correct="B"><input type="radio" name="q1" value="A" onchange="lockMC(1,'B')"><span>A. 12</span></label><label class="option" data-q="1" data-correct="B"><input type="radio" name="q1" value="B" onchange="lockMC(1,'B')"><span>B. 120</span></label><label class="option" data-q="1" data-correct="B"><input type="radio" name="q1" value="C" onchange="lockMC(1,'B')"><span>C. 1.020</span></label><label class="option" data-q="1" data-correct="B"><input type="radio" name="q1" value="D" onchange="lockMC(1,'B')"><span>D. 1.320</span></label></div>
+      <div class="feedback" id="fb1"></div>
+    </div><div class="question" id="qbox2">
+      <div class="q-title"><span class="q-number">2</span>Hasil dari 25% × 800 adalah ....</div>
+      <div class="options"><label class="option" data-q="2" data-correct="C"><input type="radio" name="q2" value="A" onchange="lockMC(2,'C')"><span>A. 20</span></label><label class="option" data-q="2" data-correct="C"><input type="radio" name="q2" value="B" onchange="lockMC(2,'C')"><span>B. 80</span></label><label class="option" data-q="2" data-correct="C"><input type="radio" name="q2" value="C" onchange="lockMC(2,'C')"><span>C. 200</span></label><label class="option" data-q="2" data-correct="C"><input type="radio" name="q2" value="D" onchange="lockMC(2,'C')"><span>D. 250</span></label></div>
+      <div class="feedback" id="fb2"></div>
+    </div><div class="question" id="qbox3">
+      <div class="q-title"><span class="q-number">3</span>Hasil dari 15% × 600 adalah ....</div>
+      <div class="options"><label class="option" data-q="3" data-correct="C"><input type="radio" name="q3" value="A" onchange="lockMC(3,'C')"><span>A. 60</span></label><label class="option" data-q="3" data-correct="C"><input type="radio" name="q3" value="B" onchange="lockMC(3,'C')"><span>B. 75</span></label><label class="option" data-q="3" data-correct="C"><input type="radio" name="q3" value="C" onchange="lockMC(3,'C')"><span>C. 90</span></label><label class="option" data-q="3" data-correct="C"><input type="radio" name="q3" value="D" onchange="lockMC(3,'C')"><span>D. 105</span></label></div>
+      <div class="feedback" id="fb3"></div>
+    </div><div class="question" id="qbox4">
+      <div class="q-title"><span class="q-number">4</span>Hasil dari 20% × 1.500 adalah ....</div>
+      <div class="options"><label class="option" data-q="4" data-correct="D"><input type="radio" name="q4" value="A" onchange="lockMC(4,'D')"><span>A. 150</span></label><label class="option" data-q="4" data-correct="D"><input type="radio" name="q4" value="B" onchange="lockMC(4,'D')"><span>B. 200</span></label><label class="option" data-q="4" data-correct="D"><input type="radio" name="q4" value="C" onchange="lockMC(4,'D')"><span>C. 250</span></label><label class="option" data-q="4" data-correct="D"><input type="radio" name="q4" value="D" onchange="lockMC(4,'D')"><span>D. 300</span></label></div>
+      <div class="feedback" id="fb4"></div>
+    </div><div class="question" id="qbox5">
+      <div class="q-title"><span class="q-number">5</span>Hasil dari 5% × 2.000 adalah ....</div>
+      <div class="options"><label class="option" data-q="5" data-correct="B"><input type="radio" name="q5" value="A" onchange="lockMC(5,'B')"><span>A. 50</span></label><label class="option" data-q="5" data-correct="B"><input type="radio" name="q5" value="B" onchange="lockMC(5,'B')"><span>B. 100</span></label><label class="option" data-q="5" data-correct="B"><input type="radio" name="q5" value="C" onchange="lockMC(5,'B')"><span>C. 150</span></label><label class="option" data-q="5" data-correct="B"><input type="radio" name="q5" value="D" onchange="lockMC(5,'B')"><span>D. 200</span></label></div>
+      <div class="feedback" id="fb5"></div>
+    </div><div class="question" id="qbox6">
+      <div class="q-title"><span class="q-number">6</span>Hasil dari 30% × 900 adalah ....</div>
+      <div class="options"><label class="option" data-q="6" data-correct="B"><input type="radio" name="q6" value="A" onchange="lockMC(6,'B')"><span>A. 180</span></label><label class="option" data-q="6" data-correct="B"><input type="radio" name="q6" value="B" onchange="lockMC(6,'B')"><span>B. 270</span></label><label class="option" data-q="6" data-correct="B"><input type="radio" name="q6" value="C" onchange="lockMC(6,'B')"><span>C. 300</span></label><label class="option" data-q="6" data-correct="B"><input type="radio" name="q6" value="D" onchange="lockMC(6,'B')"><span>D. 360</span></label></div>
+      <div class="feedback" id="fb6"></div>
+    </div><div class="question" id="qbox7">
+      <div class="q-title"><span class="q-number">7</span>Hasil dari 12% × 500 adalah ....</div>
+      <div class="options"><label class="option" data-q="7" data-correct="B"><input type="radio" name="q7" value="A" onchange="lockMC(7,'B')"><span>A. 50</span></label><label class="option" data-q="7" data-correct="B"><input type="radio" name="q7" value="B" onchange="lockMC(7,'B')"><span>B. 60</span></label><label class="option" data-q="7" data-correct="B"><input type="radio" name="q7" value="C" onchange="lockMC(7,'B')"><span>C. 70</span></label><label class="option" data-q="7" data-correct="B"><input type="radio" name="q7" value="D" onchange="lockMC(7,'B')"><span>D. 80</span></label></div>
+      <div class="feedback" id="fb7"></div>
+    </div><div class="question" id="qbox8">
+      <div class="q-title"><span class="q-number">8</span>Hasil dari 40% × 750 adalah ....</div>
+      <div class="options"><label class="option" data-q="8" data-correct="C"><input type="radio" name="q8" value="A" onchange="lockMC(8,'C')"><span>A. 250</span></label><label class="option" data-q="8" data-correct="C"><input type="radio" name="q8" value="B" onchange="lockMC(8,'C')"><span>B. 275</span></label><label class="option" data-q="8" data-correct="C"><input type="radio" name="q8" value="C" onchange="lockMC(8,'C')"><span>C. 300</span></label><label class="option" data-q="8" data-correct="C"><input type="radio" name="q8" value="D" onchange="lockMC(8,'C')"><span>D. 325</span></label></div>
+      <div class="feedback" id="fb8"></div>
+    </div><div class="question" id="qbox9">
+      <div class="q-title"><span class="q-number">9</span>Hasil dari 75% × 400 adalah ....</div>
+      <div class="options"><label class="option" data-q="9" data-correct="C"><input type="radio" name="q9" value="A" onchange="lockMC(9,'C')"><span>A. 250</span></label><label class="option" data-q="9" data-correct="C"><input type="radio" name="q9" value="B" onchange="lockMC(9,'C')"><span>B. 275</span></label><label class="option" data-q="9" data-correct="C"><input type="radio" name="q9" value="C" onchange="lockMC(9,'C')"><span>C. 300</span></label><label class="option" data-q="9" data-correct="C"><input type="radio" name="q9" value="D" onchange="lockMC(9,'C')"><span>D. 350</span></label></div>
+      <div class="feedback" id="fb9"></div>
+    </div><div class="question" id="qbox10">
+      <div class="q-title"><span class="q-number">10</span>Hasil dari 8% × 1.500 adalah ....</div>
+      <div class="options"><label class="option" data-q="10" data-correct="C"><input type="radio" name="q10" value="A" onchange="lockMC(10,'C')"><span>A. 80</span></label><label class="option" data-q="10" data-correct="C"><input type="radio" name="q10" value="B" onchange="lockMC(10,'C')"><span>B. 100</span></label><label class="option" data-q="10" data-correct="C"><input type="radio" name="q10" value="C" onchange="lockMC(10,'C')"><span>C. 120</span></label><label class="option" data-q="10" data-correct="C"><input type="radio" name="q10" value="D" onchange="lockMC(10,'C')"><span>D. 150</span></label></div>
+      <div class="feedback" id="fb10"></div>
+    </div><div class="question" id="qbox11">
+      <div class="q-title"><span class="q-number">11</span>Hasil dari 10 ÷ 2 1/2 adalah ....</div>
+      <div class="options"><label class="option" data-q="11" data-correct="B"><input type="radio" name="q11" value="A" onchange="lockMC(11,'B')"><span>A. 2</span></label><label class="option" data-q="11" data-correct="B"><input type="radio" name="q11" value="B" onchange="lockMC(11,'B')"><span>B. 4</span></label><label class="option" data-q="11" data-correct="B"><input type="radio" name="q11" value="C" onchange="lockMC(11,'B')"><span>C. 5</span></label><label class="option" data-q="11" data-correct="B"><input type="radio" name="q11" value="D" onchange="lockMC(11,'B')"><span>D. 6</span></label></div>
+      <div class="feedback" id="fb11"></div>
+    </div><div class="question" id="qbox12">
+      <div class="q-title"><span class="q-number">12</span>Hasil dari 12 ÷ 1 1/2 adalah ....</div>
+      <div class="options"><label class="option" data-q="12" data-correct="C"><input type="radio" name="q12" value="A" onchange="lockMC(12,'C')"><span>A. 6</span></label><label class="option" data-q="12" data-correct="C"><input type="radio" name="q12" value="B" onchange="lockMC(12,'C')"><span>B. 7</span></label><label class="option" data-q="12" data-correct="C"><input type="radio" name="q12" value="C" onchange="lockMC(12,'C')"><span>C. 8</span></label><label class="option" data-q="12" data-correct="C"><input type="radio" name="q12" value="D" onchange="lockMC(12,'C')"><span>D. 9</span></label></div>
+      <div class="feedback" id="fb12"></div>
+    </div><div class="question" id="qbox13">
+      <div class="q-title"><span class="q-number">13</span>Hasil dari 15 ÷ 2 1/2 adalah ....</div>
+      <div class="options"><label class="option" data-q="13" data-correct="B"><input type="radio" name="q13" value="A" onchange="lockMC(13,'B')"><span>A. 5</span></label><label class="option" data-q="13" data-correct="B"><input type="radio" name="q13" value="B" onchange="lockMC(13,'B')"><span>B. 6</span></label><label class="option" data-q="13" data-correct="B"><input type="radio" name="q13" value="C" onchange="lockMC(13,'B')"><span>C. 7</span></label><label class="option" data-q="13" data-correct="B"><input type="radio" name="q13" value="D" onchange="lockMC(13,'B')"><span>D. 8</span></label></div>
+      <div class="feedback" id="fb13"></div>
+    </div><div class="question" id="qbox14">
+      <div class="q-title"><span class="q-number">14</span>Hasil dari 8 ÷ 1 1/3 adalah ....</div>
+      <div class="options"><label class="option" data-q="14" data-correct="C"><input type="radio" name="q14" value="A" onchange="lockMC(14,'C')"><span>A. 4</span></label><label class="option" data-q="14" data-correct="C"><input type="radio" name="q14" value="B" onchange="lockMC(14,'C')"><span>B. 5</span></label><label class="option" data-q="14" data-correct="C"><input type="radio" name="q14" value="C" onchange="lockMC(14,'C')"><span>C. 6</span></label><label class="option" data-q="14" data-correct="C"><input type="radio" name="q14" value="D" onchange="lockMC(14,'C')"><span>D. 7</span></label></div>
+      <div class="feedback" id="fb14"></div>
+    </div><div class="question" id="qbox15">
+      <div class="q-title"><span class="q-number">15</span>Hasil dari 9 ÷ 1 1/2 adalah ....</div>
+      <div class="options"><label class="option" data-q="15" data-correct="C"><input type="radio" name="q15" value="A" onchange="lockMC(15,'C')"><span>A. 4</span></label><label class="option" data-q="15" data-correct="C"><input type="radio" name="q15" value="B" onchange="lockMC(15,'C')"><span>B. 5</span></label><label class="option" data-q="15" data-correct="C"><input type="radio" name="q15" value="C" onchange="lockMC(15,'C')"><span>C. 6</span></label><label class="option" data-q="15" data-correct="C"><input type="radio" name="q15" value="D" onchange="lockMC(15,'C')"><span>D. 7</span></label></div>
+      <div class="feedback" id="fb15"></div>
+    </div><div class="question" id="qbox16">
+      <div class="q-title"><span class="q-number">16</span>Hasil dari 14 ÷ 2 1/3 adalah ....</div>
+      <div class="options"><label class="option" data-q="16" data-correct="C"><input type="radio" name="q16" value="A" onchange="lockMC(16,'C')"><span>A. 5</span></label><label class="option" data-q="16" data-correct="C"><input type="radio" name="q16" value="B" onchange="lockMC(16,'C')"><span>B. 6</span></label><label class="option" data-q="16" data-correct="C"><input type="radio" name="q16" value="C" onchange="lockMC(16,'C')"><span>C. 7</span></label><label class="option" data-q="16" data-correct="C"><input type="radio" name="q16" value="D" onchange="lockMC(16,'C')"><span>D. 8</span></label></div>
+      <div class="feedback" id="fb16"></div>
+    </div><div class="question" id="qbox17">
+      <div class="q-title"><span class="q-number">17</span>Hasil dari 6 ÷ 1 1/2 adalah ....</div>
+      <div class="options"><label class="option" data-q="17" data-correct="B"><input type="radio" name="q17" value="A" onchange="lockMC(17,'B')"><span>A. 3</span></label><label class="option" data-q="17" data-correct="B"><input type="radio" name="q17" value="B" onchange="lockMC(17,'B')"><span>B. 4</span></label><label class="option" data-q="17" data-correct="B"><input type="radio" name="q17" value="C" onchange="lockMC(17,'B')"><span>C. 5</span></label><label class="option" data-q="17" data-correct="B"><input type="radio" name="q17" value="D" onchange="lockMC(17,'B')"><span>D. 6</span></label></div>
+      <div class="feedback" id="fb17"></div>
+    </div><div class="question" id="qbox18">
+      <div class="q-title"><span class="q-number">18</span>Hasil dari 10 ÷ 2 1/2 adalah ....</div>
+      <div class="options"><label class="option" data-q="18" data-correct="C"><input type="radio" name="q18" value="A" onchange="lockMC(18,'C')"><span>A. 2</span></label><label class="option" data-q="18" data-correct="C"><input type="radio" name="q18" value="B" onchange="lockMC(18,'C')"><span>B. 3</span></label><label class="option" data-q="18" data-correct="C"><input type="radio" name="q18" value="C" onchange="lockMC(18,'C')"><span>C. 4</span></label><label class="option" data-q="18" data-correct="C"><input type="radio" name="q18" value="D" onchange="lockMC(18,'C')"><span>D. 5</span></label></div>
+      <div class="feedback" id="fb18"></div>
+    </div><div class="question" id="qbox19">
+      <div class="q-title"><span class="q-number">19</span>Hasil dari 12 ÷ 2 2/3 adalah ....</div>
+      <div class="options"><label class="option" data-q="19" data-correct="B"><input type="radio" name="q19" value="A" onchange="lockMC(19,'B')"><span>A. 4</span></label><label class="option" data-q="19" data-correct="B"><input type="radio" name="q19" value="B" onchange="lockMC(19,'B')"><span>B. 4 1/2</span></label><label class="option" data-q="19" data-correct="B"><input type="radio" name="q19" value="C" onchange="lockMC(19,'B')"><span>C. 5</span></label><label class="option" data-q="19" data-correct="B"><input type="radio" name="q19" value="D" onchange="lockMC(19,'B')"><span>D. 5 1/2</span></label></div>
+      <div class="feedback" id="fb19"></div>
+    </div><div class="question" id="qbox20">
+      <div class="q-title"><span class="q-number">20</span>Hasil dari 16 ÷ 2 2/3 adalah ....</div>
+      <div class="options"><label class="option" data-q="20" data-correct="B"><input type="radio" name="q20" value="A" onchange="lockMC(20,'B')"><span>A. 5</span></label><label class="option" data-q="20" data-correct="B"><input type="radio" name="q20" value="B" onchange="lockMC(20,'B')"><span>B. 6</span></label><label class="option" data-q="20" data-correct="B"><input type="radio" name="q20" value="C" onchange="lockMC(20,'B')"><span>C. 7</span></label><label class="option" data-q="20" data-correct="B"><input type="radio" name="q20" value="D" onchange="lockMC(20,'B')"><span>D. 8</span></label></div>
+      <div class="feedback" id="fb20"></div>
+    </div><div class="question" id="qbox21">
+      <div class="q-title"><span class="q-number">21</span>Jika a = 2/3, maka a × 9 = ....</div>
+      <div class="options"><label class="option" data-q="21" data-correct="B"><input type="radio" name="q21" value="A" onchange="lockMC(21,'B')"><span>A. 3</span></label><label class="option" data-q="21" data-correct="B"><input type="radio" name="q21" value="B" onchange="lockMC(21,'B')"><span>B. 6</span></label><label class="option" data-q="21" data-correct="B"><input type="radio" name="q21" value="C" onchange="lockMC(21,'B')"><span>C. 9</span></label><label class="option" data-q="21" data-correct="B"><input type="radio" name="q21" value="D" onchange="lockMC(21,'B')"><span>D. 12</span></label></div>
+      <div class="feedback" id="fb21"></div>
+    </div><div class="question" id="qbox22">
+      <div class="q-title"><span class="q-number">22</span>Jika a = 3/4, maka a × 8 = ....</div>
+      <div class="options"><label class="option" data-q="22" data-correct="C"><input type="radio" name="q22" value="A" onchange="lockMC(22,'C')"><span>A. 4</span></label><label class="option" data-q="22" data-correct="C"><input type="radio" name="q22" value="B" onchange="lockMC(22,'C')"><span>B. 5</span></label><label class="option" data-q="22" data-correct="C"><input type="radio" name="q22" value="C" onchange="lockMC(22,'C')"><span>C. 6</span></label><label class="option" data-q="22" data-correct="C"><input type="radio" name="q22" value="D" onchange="lockMC(22,'C')"><span>D. 7</span></label></div>
+      <div class="feedback" id="fb22"></div>
+    </div><div class="question" id="qbox23">
+      <div class="q-title"><span class="q-number">23</span>Jika b = 2/5, maka b × 15 = ....</div>
+      <div class="options"><label class="option" data-q="23" data-correct="C"><input type="radio" name="q23" value="A" onchange="lockMC(23,'C')"><span>A. 4</span></label><label class="option" data-q="23" data-correct="C"><input type="radio" name="q23" value="B" onchange="lockMC(23,'C')"><span>B. 5</span></label><label class="option" data-q="23" data-correct="C"><input type="radio" name="q23" value="C" onchange="lockMC(23,'C')"><span>C. 6</span></label><label class="option" data-q="23" data-correct="C"><input type="radio" name="q23" value="D" onchange="lockMC(23,'C')"><span>D. 7</span></label></div>
+      <div class="feedback" id="fb23"></div>
+    </div><div class="question" id="qbox24">
+      <div class="q-title"><span class="q-number">24</span>Jika c = 3/5, maka c × 20 = ....</div>
+      <div class="options"><label class="option" data-q="24" data-correct="B"><input type="radio" name="q24" value="A" onchange="lockMC(24,'B')"><span>A. 10</span></label><label class="option" data-q="24" data-correct="B"><input type="radio" name="q24" value="B" onchange="lockMC(24,'B')"><span>B. 12</span></label><label class="option" data-q="24" data-correct="B"><input type="radio" name="q24" value="C" onchange="lockMC(24,'B')"><span>C. 14</span></label><label class="option" data-q="24" data-correct="B"><input type="radio" name="q24" value="D" onchange="lockMC(24,'B')"><span>D. 15</span></label></div>
+      <div class="feedback" id="fb24"></div>
+    </div><div class="question" id="qbox25">
+      <div class="q-title"><span class="q-number">25</span>Jika x = 5/6, maka x × 12 = ....</div>
+      <div class="options"><label class="option" data-q="25" data-correct="C"><input type="radio" name="q25" value="A" onchange="lockMC(25,'C')"><span>A. 8</span></label><label class="option" data-q="25" data-correct="C"><input type="radio" name="q25" value="B" onchange="lockMC(25,'C')"><span>B. 9</span></label><label class="option" data-q="25" data-correct="C"><input type="radio" name="q25" value="C" onchange="lockMC(25,'C')"><span>C. 10</span></label><label class="option" data-q="25" data-correct="C"><input type="radio" name="q25" value="D" onchange="lockMC(25,'C')"><span>D. 11</span></label></div>
+      <div class="feedback" id="fb25"></div>
+    </div><div class="question" id="qbox26">
+      <div class="q-title"><span class="q-number">26</span>Jika p = 7/10, maka p × 20 = ....</div>
+      <div class="options"><label class="option" data-q="26" data-correct="B"><input type="radio" name="q26" value="A" onchange="lockMC(26,'B')"><span>A. 12</span></label><label class="option" data-q="26" data-correct="B"><input type="radio" name="q26" value="B" onchange="lockMC(26,'B')"><span>B. 14</span></label><label class="option" data-q="26" data-correct="B"><input type="radio" name="q26" value="C" onchange="lockMC(26,'B')"><span>C. 16</span></label><label class="option" data-q="26" data-correct="B"><input type="radio" name="q26" value="D" onchange="lockMC(26,'B')"><span>D. 18</span></label></div>
+      <div class="feedback" id="fb26"></div>
+    </div><div class="question" id="qbox27">
+      <div class="q-title"><span class="q-number">27</span>Jika q = 3/8, maka q × 16 = ....</div>
+      <div class="options"><label class="option" data-q="27" data-correct="C"><input type="radio" name="q27" value="A" onchange="lockMC(27,'C')"><span>A. 4</span></label><label class="option" data-q="27" data-correct="C"><input type="radio" name="q27" value="B" onchange="lockMC(27,'C')"><span>B. 5</span></label><label class="option" data-q="27" data-correct="C"><input type="radio" name="q27" value="C" onchange="lockMC(27,'C')"><span>C. 6</span></label><label class="option" data-q="27" data-correct="C"><input type="radio" name="q27" value="D" onchange="lockMC(27,'C')"><span>D. 8</span></label></div>
+      <div class="feedback" id="fb27"></div>
+    </div><div class="question" id="qbox28">
+      <div class="q-title"><span class="q-number">28</span>Hasil dari 2/3 × 12 adalah ....</div>
+      <div class="options"><label class="option" data-q="28" data-correct="B"><input type="radio" name="q28" value="A" onchange="lockMC(28,'B')"><span>A. 6</span></label><label class="option" data-q="28" data-correct="B"><input type="radio" name="q28" value="B" onchange="lockMC(28,'B')"><span>B. 8</span></label><label class="option" data-q="28" data-correct="B"><input type="radio" name="q28" value="C" onchange="lockMC(28,'B')"><span>C. 9</span></label><label class="option" data-q="28" data-correct="B"><input type="radio" name="q28" value="D" onchange="lockMC(28,'B')"><span>D. 10</span></label></div>
+      <div class="feedback" id="fb28"></div>
+    </div><div class="question" id="qbox29">
+      <div class="q-title"><span class="q-number">29</span>Hasil dari 5/8 × 16 adalah ....</div>
+      <div class="options"><label class="option" data-q="29" data-correct="B"><input type="radio" name="q29" value="A" onchange="lockMC(29,'B')"><span>A. 8</span></label><label class="option" data-q="29" data-correct="B"><input type="radio" name="q29" value="B" onchange="lockMC(29,'B')"><span>B. 10</span></label><label class="option" data-q="29" data-correct="B"><input type="radio" name="q29" value="C" onchange="lockMC(29,'B')"><span>C. 12</span></label><label class="option" data-q="29" data-correct="B"><input type="radio" name="q29" value="D" onchange="lockMC(29,'B')"><span>D. 14</span></label></div>
+      <div class="feedback" id="fb29"></div>
+    </div><div class="question" id="qbox30">
+      <div class="q-title"><span class="q-number">30</span>Hasil dari 7/9 × 18 adalah ....</div>
+      <div class="options"><label class="option" data-q="30" data-correct="B"><input type="radio" name="q30" value="A" onchange="lockMC(30,'B')"><span>A. 12</span></label><label class="option" data-q="30" data-correct="B"><input type="radio" name="q30" value="B" onchange="lockMC(30,'B')"><span>B. 14</span></label><label class="option" data-q="30" data-correct="B"><input type="radio" name="q30" value="C" onchange="lockMC(30,'B')"><span>C. 16</span></label><label class="option" data-q="30" data-correct="B"><input type="radio" name="q30" value="D" onchange="lockMC(30,'B')"><span>D. 18</span></label></div>
+      <div class="feedback" id="fb30"></div>
+    </div></section>
+<section class="section"><h2 class="st"><span class="sn">B</span>Isian</h2><div class="question" id="qbox31">
+      <div class="q-title"><span class="q-number">31</span>Hasil dari 10% × 1.200 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a31" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(31)">Kunci</button></div>
+      <div class="feedback" id="fb31"></div>
+    </div><div class="question" id="qbox32">
+      <div class="q-title"><span class="q-number">32</span>Hasil dari 20% × 500 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a32" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(32)">Kunci</button></div>
+      <div class="feedback" id="fb32"></div>
+    </div><div class="question" id="qbox33">
+      <div class="q-title"><span class="q-number">33</span>Hasil dari 25% × 600 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a33" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(33)">Kunci</button></div>
+      <div class="feedback" id="fb33"></div>
+    </div><div class="question" id="qbox34">
+      <div class="q-title"><span class="q-number">34</span>Hasil dari 10 ÷ 2 1/2 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a34" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(34)">Kunci</button></div>
+      <div class="feedback" id="fb34"></div>
+    </div><div class="question" id="qbox35">
+      <div class="q-title"><span class="q-number">35</span>Hasil dari 12 ÷ 1 1/2 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a35" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(35)">Kunci</button></div>
+      <div class="feedback" id="fb35"></div>
+    </div><div class="question" id="qbox36">
+      <div class="q-title"><span class="q-number">36</span>Hasil dari 15 ÷ 2 1/2 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a36" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(36)">Kunci</button></div>
+      <div class="feedback" id="fb36"></div>
+    </div><div class="question" id="qbox37">
+      <div class="q-title"><span class="q-number">37</span>Jika a = 2/3, maka a × 9 = ....</div>
+      <div class="fill-row"><input class="fill-input" id="a37" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(37)">Kunci</button></div>
+      <div class="feedback" id="fb37"></div>
+    </div><div class="question" id="qbox38">
+      <div class="q-title"><span class="q-number">38</span>Jika b = 3/4, maka b × 8 = ....</div>
+      <div class="fill-row"><input class="fill-input" id="a38" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(38)">Kunci</button></div>
+      <div class="feedback" id="fb38"></div>
+    </div><div class="question" id="qbox39">
+      <div class="q-title"><span class="q-number">39</span>Hasil dari 2/5 × 15 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a39" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(39)">Kunci</button></div>
+      <div class="feedback" id="fb39"></div>
+    </div><div class="question" id="qbox40">
+      <div class="q-title"><span class="q-number">40</span>Hasil dari 5/6 × 12 adalah ....</div>
+      <div class="fill-row"><input class="fill-input" id="a40" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(40)">Kunci</button></div>
+      <div class="feedback" id="fb40"></div>
+    </div></section>
+<section class="section"><h2 class="st"><span class="sn">C</span>Uraian</h2><div class="question" id="qbox41">
+      <div class="q-title"><span class="q-number">41</span>Jelaskan langkah-langkah menghitung 10% × 1.200 sampai memperoleh hasilnya!</div>
+      <textarea id="a41" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(41)">Kunci Jawaban</button>
+      <div class="feedback" id="fb41"></div>
+    </div><div class="question" id="qbox42">
+      <div class="q-title"><span class="q-number">42</span>Jelaskan cara mengubah pecahan campuran 2 1/2 menjadi pecahan biasa, kemudian gunakan untuk menghitung 10 ÷ 2 1/2!</div>
+      <textarea id="a42" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(42)">Kunci Jawaban</button>
+      <div class="feedback" id="fb42"></div>
+    </div><div class="question" id="qbox43">
+      <div class="q-title"><span class="q-number">43</span>Jika a = 2/3, jelaskan langkah menghitung a × 9!</div>
+      <textarea id="a43" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(43)">Kunci Jawaban</button>
+      <div class="feedback" id="fb43"></div>
+    </div><div class="question" id="qbox44">
+      <div class="q-title"><span class="q-number">44</span>Hitung 25% × 800 dan jelaskan cara menghitungnya!</div>
+      <textarea id="a44" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(44)">Kunci Jawaban</button>
+      <div class="feedback" id="fb44"></div>
+    </div><div class="question" id="qbox45">
+      <div class="q-title"><span class="q-number">45</span>Jelaskan cara menghitung 15 ÷ 2 1/2 dengan menggunakan konsep membagi pecahan!</div>
+      <textarea id="a45" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(45)">Kunci Jawaban</button>
+      <div class="feedback" id="fb45"></div>
+    </div></section>
+
+<section class="result" id="result">
+ <h2>Hasil Latihan</h2><div id="resultName"></div><div class="score" id="score">0</div>
+ <div id="detail"></div>
+ <p class="muted">Nilai otomatis dihitung dari 40 soal objektif (30 pilihan ganda + 10 isian). Soal uraian nomor 41–45 sudah dikunci tetapi perlu diperiksa secara manual.</p>
+</section>
+</main>
+<footer class="wrap">Kelas 6C MIS Munggur • Latihan Matematika</footer>
+
+<script>
+const keys={"1": "B", "2": "C", "3": "C", "4": "D", "5": "B", "6": "B", "7": "B", "8": "C", "9": "C", "10": "C", "11": "B", "12": "C", "13": "B", "14": "C", "15": "C", "16": "C", "17": "B", "18": "C", "19": "B", "20": "B", "21": "B", "22": "C", "23": "C", "24": "B", "25": "C", "26": "B", "27": "C", "28": "B", "29": "B", "30": "B"};
+const fillKeys={"31": ["120"], "32": ["100"], "33": ["150"], "34": ["4"], "35": ["8"], "36": ["6"], "37": ["6"], "38": ["6"], "39": ["6"], "40": ["10"]};
+const locked=new Set(), correctCount={mc:0,fill:0};
+function norm(s){return s.toLowerCase().replace(/,/g,'.').replace(/\s+/g,' ').trim();}
+function lockMC(n,key){
+ const box=document.getElementById('qbox'+n); if(locked.has(n))return;
+ const selected=document.querySelector('input[name="q'+n+'"]:checked'); if(!selected)return;
+ locked.add(n); selected.disabled=true;
+ box.querySelectorAll('input').forEach(x=>x.disabled=true);
+ box.querySelectorAll('.option').forEach(x=>x.classList.add('locked'));
+ box.querySelectorAll('.option').forEach(x=>{
+   if(x.querySelector('input').value===key)x.classList.add('correct');
+   else if(x.querySelector('input').checked)x.classList.add('wrong');
+ });
+ const fb=document.getElementById('fb'+n);
+ if(selected.value===key){correctCount.mc++;fb.textContent='✓ Benar';fb.className='feedback ok';}
+ else{fb.textContent='✗ Salah. Jawaban benar ditandai hijau.';fb.className='feedback no';}
+ update();
+}
+function lockFill(n){
+ if(locked.has(n))return;
+ const input=document.getElementById('a'+n), val=norm(input.value); if(!val)return;
+ locked.add(n); input.disabled=true;
+ const btn=input.parentElement.querySelector('button');btn.disabled=true;
+ const ok=fillKeys[n].some(k=>val===norm(k));
+ const fb=document.getElementById('fb'+n);
+ if(ok){correctCount.fill++;input.style.background='#dcfce7';input.style.borderColor='#22c55e';fb.textContent='✓ Benar';fb.className='feedback ok';}
+ else{input.style.background='#fee2e2';input.style.borderColor='#ef4444';fb.textContent='✗ Salah. Jawaban yang benar: '+fillKeys[n][0];fb.className='feedback no';}
+ update();
+}
+function lockEssay(n){
+ if(locked.has(n))return;
+ const input=document.getElementById('a'+n); if(!input.value.trim())return;
+ locked.add(n); input.disabled=true;
+ const btn=document.querySelector('#qbox'+n+' button');btn.disabled=true;
+ const fb=document.getElementById('fb'+n);fb.textContent='✓ Jawaban dikunci. Periksa dengan guru.';fb.className='feedback ok';
+ update();
+}
+function update(){
+ document.getElementById('pt').textContent=locked.size+' / 45';
+ document.getElementById('bar').style.width=(locked.size/45*100)+'%';
+ if(locked.size===45)showResult();
+}
+function showResult(){
+ const total=correctCount.mc+correctCount.fill, score=Math.round(total/40*100);
+ document.getElementById('score').textContent=score;
+ document.getElementById('resultName').innerHTML='<b>Hasil selesai</b>';
+ document.getElementById('detail').innerHTML=total+' benar dari 40 soal objektif.';
+ document.getElementById('result').classList.add('show');
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
