@@ -1,492 +1,247 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kelas 6C MI SUDIRMAN MUNGGUR - Latihan Soal PAI</title>
-<style>
-  :root {
-    --bg: #f4f7fc;
-    --card: #ffffff;
-    --accent: #3b6ef6;
-    --ok: #16a34a;
-    --err: #dc2626;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --shadow: 0 8px 24px rgba(0,0,0,.08);
-    --radius: 16px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', 'Noto Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  .container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Kelas 6C MIS Munggur</title>
+  <link rel="icon" type="image/jpeg" href="icon.jpg">
 
-  /* Header */
-  .header {
-    background: linear-gradient(135deg, #3b6ef6, #6366f1);
-    color: #fff;
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    box-shadow: var(--shadow);
-    margin-bottom: 24px;
-    text-align: center;
-  }
-  .header h1 { font-size: 1.9rem; margin-bottom: 6px; }
-  .header .sub { font-size: 1.05rem; opacity: .92; }
-  .header .badge {
-    display: inline-block; background: rgba(255,255,255,.2); padding: 4px 12px;
-    border-radius: 999px; font-size: .8rem; margin-top: 8px;
-  }
+  <style>
+    * { box-sizing: border-box; }
 
-  /* Progress */
-  .progress-wrap { margin-bottom: 20px; }
-  .progress-label { font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
-  .progress-bar {
-    height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden;
-  }
-  .progress-bar i {
-    display: block; height: 100%; background: linear-gradient(90deg, #3b6ef6, #16a34a);
-    transition: width .3s;
-  }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef4ff 0%, #f8f5ff 55%, #ffffff 100%);
+      color: #172554;
+    }
 
-  /* Section */
-  .section {
-    background: var(--card); border-radius: var(--radius); padding: 24px 28px;
-    box-shadow: var(--shadow); margin-bottom: 24px; border-left: 6px solid var(--accent);
-  }
-  .section h2 { font-size: 1.3rem; margin-bottom: 6px; color: #111827; }
-  .section .no {
-    font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase;
-    letter-spacing: 1px;
-  }
+    .top {
+      height: 8px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+    }
 
-  /* Pilihan ganda */
-  .q { margin-bottom: 18px; }
-  .q .stem { font-weight: 600; margin-bottom: 8px; }
-  .q .stem .no-badge {
-    display: inline-block; background: #e0e7ff; color: #3730a3;
-    padding: 2px 8px; border-radius: 6px; font-size: .85rem; font-weight: 700;
-  }
-  .options { display: grid; gap: 8px; }
-  .opt {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 16px; border: 2px solid var(--border); border-radius: 10px;
-    cursor: pointer; transition: all .15s; font-size: .95rem;
-  }
-  .opt:hover { border-color: #9ca3af; background: #f9fafb; }
-  .opt .letter {
-    font-weight: 700; width: 32px; height: 32px; border-radius: 8px;
-    background: #f3f4f6; display: flex; align-items: center; justify-content: center;
-    font-size: .9rem; flex-shrink: 0;
-  }
-  .opt.selected { border-color: var(--accent); background: #eef2ff; }
-  .opt.correct { border-color: var(--ok); background: #dcfce7; }
-  .opt.wrong { border-color: var(--err); background: #fee2e2; }
-  .opt.answered + .letter { background: #dcfce7; color: var(--ok); }
-  .opt.wrong + .letter { background: #fee2e2; color: var(--err); }
-  .opt.correct + .letter { background: #dcfce7; color: var(--ok); }
+    .wrap {
+      width: min(920px, calc(100% - 28px));
+      margin: auto;
+    }
 
-  /* Isian */
-  .q.isian .stem { font-weight: 600; }
-  .input-box {
-    width: 100%; padding: 12px 14px; border: 2px solid var(--border);
-    border-radius: 10px; font-size: .95rem; font-family: 'Courier New', monospace;
-  }
-  .input-box:focus { outline: none; border-color: var(--accent); background: #fafafa; }
-  .input-box.correct { border-color: var(--ok); background: #dcfce7; }
-  .input-box.wrong { border-color: var(--err); background: #fee2e2; }
+    .hero {
+      margin-top: 28px;
+      background: rgba(255,255,255,.96);
+      border: 1px solid #dbe4ff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 35px rgba(37, 99, 235, .10);
+      text-align: center;
+    }
 
-  /* Uraian */
-  .q.uraian .stem { font-weight: 600; }
-  .uraian-box {
-    width: 100%; min-height: 120px; padding: 12px 14px; border: 2px solid var(--border);
-    border-radius: 10px; font-size: .95rem; font-family: 'Segoe UI', sans-serif;
-    resize: vertical; background: #fafafa;
-  }
-  .uraian-box:focus { outline: none; border-color: var(--accent); }
-  .uraian-box.correct { border-color: var(--ok); background: #dcfce7; }
-  .uraian-box.wrong { border-color: var(--err); background: #fee2e2; }
+    .logo {
+      width: 82px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 3px solid #e0e7ff;
+      box-shadow: 0 8px 18px rgba(0,0,0,.10);
+      margin-bottom: 12px;
+    }
 
-  /* Tombol */
-  .actions { text-align: center; margin-top: 10px; }
-  .btn {
-    padding: 12px 28px; border: none; border-radius: 12px; font-size: 1rem;
-    font-weight: 700; cursor: pointer; transition: all .15s; margin: 4px;
-  }
-  .btn:disabled { opacity: .5; cursor: not-allowed; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:hover:not(:disabled) { filter: brightness(1.05); }
-  .btn.success { background: var(--ok); color: #fff; }
-  .btn.success:hover:not(:disabled) { filter: brightness(1.05); }
-  .btn.danger { background: var(--err); color: #fff; }
-  .btn.danger:hover:not(:disabled) { filter: brightness(1.05); }
-  .btn.ghost { background: transparent; color: var(--muted); border: 2px solid var(--border); }
-  .btn.ghost:hover { border-color: var(--text); color: var(--text); }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(25px, 5vw, 38px);
+      color: #1e3a8a;
+    }
 
-  /* Hasil */
-  .result {
-    display: none; text-align: center; padding: 28px; border-radius: var(--radius);
-    background: #f0fdf4; border: 3px solid var(--ok); margin-top: 20px;
-  }
-  .result.show { display: block; }
-  .result .score { font-size: 3.5rem; font-weight: 800; color: var(--ok); }
-  .result .label { color: var(--muted); font-size: 1rem; }
-  .result .message { font-size: 1.1rem; font-weight: 600; margin: 10px 0; }
+    .subtitle {
+      margin: 0;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1.5;
+    }
 
-  /* Kunci jawaban */
-  .key-hidden {
-    background: #fef3c7; border: 2px dashed #f59e0b; border-radius: 12px;
-    padding: 18px; text-align: center; font-size: .9rem; color: #92400e;
-  }
+    .badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #2563eb;
+      font-weight: 700;
+      font-size: 13px;
+    }
 
-  /* Responsive */
-  @media (max-width: 600px) {
-    .container { padding: 16px 12px; }
-    .header h1 { font-size: 1.4rem; }
-    .section { padding: 16px; }
-    .opt { padding: 10px; }
-  }
-</style>
+    .menu {
+      margin: 22px 0 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .subject {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 92px;
+      padding: 16px 20px;
+      border: 1px solid #dbe4ff;
+      border-radius: 20px;
+      background: #fff;
+      color: #172554;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(30, 58, 138, .08);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .subject:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: 0 13px 28px rgba(37, 99, 235, .15);
+    }
+
+    .subject:active {
+      transform: translateY(0);
+    }
+
+    .icon {
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+      color: white;
+      font-weight: 800;
+    }
+
+    .pjok .icon {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .ski .icon {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+    }
+
+    .mtk .icon {
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+    }
+
+    .text {
+      flex: 1;
+      text-align: left;
+    }
+
+    .title {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .desc {
+      display: block;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .arrow {
+      font-size: 28px;
+      color: #94a3b8;
+      transition: transform .18s ease;
+    }
+
+    .subject:hover .arrow {
+      transform: translateX(4px);
+      color: #2563eb;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 0 0 28px;
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 24px 17px;
+        border-radius: 20px;
+      }
+
+      .subject {
+        min-height: 84px;
+        padding: 14px;
+      }
+
+      .icon {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+      }
+
+      .title {
+        font-size: 17px;
+      }
+
+      .desc {
+        font-size: 12px;
+      }
+
+      .arrow {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <div class="top"></div>
 
-<div class="container">
+  <div class="wrap">
+    <header class="hero">
+      <img src="icon.jpg" alt="Logo Kelas 6C MIS Munggur" class="logo"
+           onerror="this.style.display='none'">
 
-  <!-- Header -->
-  <div class="header">
-    <h1>📖 Latihan Soal PAI</h1>
-    <div class="sub">Kelas 6C · MI SUDIRMAN MUNGGUR</div>
-    <div class="badge">Pilihlah jawaban yang paling tepat!</div>
+      <h1>Kelas 6C MIS Munggur</h1>
+      <p class="subtitle">Pilih mata pelajaran untuk mengerjakan contoh soal.</p>
+      <span class="badge">Tahun Pelajaran 2026/2027</span>
+    </header>
+
+    <main class="menu">
+      <a class="subject pjok" href="pjok.html">
+        <span class="icon">⚽</span>
+        <span class="text">
+          <span class="title">Contoh soal PJOK</span>
+          <span class="desc">Latihan soal Pendidikan Jasmani, Olahraga, dan Kesehatan</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="subject ski" href="ski.html">
+        <span class="icon">☪</span>
+        <span class="text">
+          <span class="title">Contoh soal SKI</span>
+          <span class="desc">Latihan soal Sejarah Kebudayaan Islam</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="subject mtk" href="mtk.html">
+        <span class="icon">∑</span>
+        <span class="text">
+          <span class="title">Contoh soal MTK</span>
+          <span class="desc">Latihan soal Matematika</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+    </main>
+
+    <footer>
+      Kelas 6C MIS Munggur • Contoh Soal
+    </footer>
   </div>
-
-  <!-- Progress -->
-  <div class="progress-wrap">
-    <div class="progress-label"><span id="progressLabel">Posting Latihan</span> <span id="progressPercent">0</span>%</div>
-    <div class="progress-bar"><i id="progressFill" style="width:0%;"></i></div>
-  </div>
-
-  <!-- 1. Pilihan Ganda -->
-  <div class="section">
-    <div class="no">A. Pilihan Ganda</div>
-    <div class="q" data-q="1">
-      <div class="stem"><span class="no-badge">1</span>Nama lain Sunan Gresik yang paling dikenal adalah ....</div>
-      <div class="options">
-        <div class="opt" data-val="A"><div class="letter">A</div>Nama lain Sunan Gresik yang paling dikenal adalah ....</div>
-      </div>
-    </div>
-    <!-- (soal 2–24 di copy dengan data-val yang sesuai) -->
-  </div>
-
-  <!-- 2. Isian -->
-  <div class="section">
-    <div class="no">B. Isian</div>
-    <div class="q" data-q="31">
-      <div class="stem"><span class="no-badge">31</span>Nama lain Sunan Gresik adalah ....</div>
-      <input class="input-box" type="text" data-val="" placeholder="Ketik jawaban...">
-    </div>
-    <!-- (soal 32–40) -->
-  </div>
-
-  <!-- 3. Uraian -->
-  <div class="section">
-    <div class="no">C. Uraian</div>
-    <div class="q" data-q="41">
-      <div class="stem"><span class="no-badge">41</span>Jelaskan bagaimana sikap santun Sunan Gresik dalam berdakwah dapat kita teladani dalam kehidupan sehari-hari!</div>
-      <textarea class="uraian-box" placeholder="Tulis jawabanmu..."></textarea>
-    </div>
-    <!-- (soal 42–45) -->
-  </div>
-
-  <!-- Tombol -->
-  <div class="actions">
-    <button class="btn primary" onclick="nextSection()">Next →</button>
-  </div>
-
-  <!-- Hasil -->
-  <div class="result" id="result">
-    <div class="score" id="score">0</div>
-    <div class="label">dari 45</div>
-    <div class="message" id="resultMsg"></div>
-  </div>
-
-  <!-- Kunci jawaban (sembunyikan) -->
-  <div class="key-hidden" onclick="toggleKey()">
-    ▼ Lihat Kunci Jawaban (klik untuk melihat)
-  </div>
-
-</div>
-
-<script>
-// ---- DATA SOAL ----
-const SOAL = {
-  pg: [
-    "Nama lain Sunan Gresik yang paling dikenal adalah ....",
-    "Sunan Gresik berdakwah di wilayah ....",
-    "Salah satu cara Sunan Gresik mendekati masyarakat dalam berdakwah adalah ....",
-    "Ketika masyarakat mengalami kekeringan, Sunan Gresik mengajak masyarakat untuk melaksanakan ....",
-    "Sikap yang dapat kita teladani dari Sunan Gresik ketika berdakwah adalah ....",
-    "Nama asli Sunan Ampel adalah ....",
-    "Pusat dakwah Sunan Ampel yang terkenal adalah ....",
-    "Ajaran terkenal Sunan Ampel yang dikenal dengan istilah Moh Limo berarti ....",
-    "Moh main dalam ajaran Moh Limo berarti ....",
-    "Moh maling berarti ....",
-    "Moh madat mengajarkan agar seseorang ....",
-    "Salah satu bentuk akulturasi budaya dalam dakwah Sunan Ampel adalah ....",
-    "Salah satu nama lain Sunan Giri adalah ....",
-    "Nama Joko Samudro diberikan kepada Sunan Giri karena ....",
-    "Salah satu media yang digunakan Sunan Giri untuk berdakwah adalah ....",
-    "Orang tua kandung Sunan Giri adalah ....",
-    "Nama Giri pada Sunan Giri berkaitan dengan ....",
-    "Berikut yang merupakan contoh seni atau permainan yang dikaitkan dengan dakwah Sunan Giri adalah ....",
-    "Sikap Sunan Giri yang patut diteladani dalam kehidupan sehari-hari adalah ....",
-    "Tembang yang terkenal sebagai karya Sunan Bonang adalah ....",
-    "Nama asli Sunan Bonang adalah ....",
-    "Sunan Bonang merupakan putra dari ....",
-    "Salah satu isi ajaran dalam tembang Tombo Ati adalah ....",
-    "Keteladanan Sunan Bonang dalam menuntut ilmu dapat ditunjukkan dengan ....",
-  ],
-  isian: [
-    "Nama lain Sunan Gresik adalah ....",
-    "Salat yang dilakukan ketika terjadi kekeringan dan memohon turunnya hujan disebut salat ....",
-    "Lima larangan yang diajarkan Sunan Ampel dikenal dengan istilah ....",
-    "Nama pusat dakwah Sunan Ampel adalah ....",
-    "Salah satu nama lain Sunan Giri adalah ....",
-    "Salah satu media dakwah Sunan Giri yang berupa lagu atau tembang adalah ....",
-    "Nama asli Sunan Bonang adalah ....",
-    "Sunan Bonang adalah putra dari ....",
-    "Metode dakwah Sunan Drajat yang berarti berdakwah dengan cara bijaksana disebut dakwah ....",
-    "Salah satu peninggalan Sunan Drajat berupa alat musik adalah gamelan ....",
-  ],
-  uraian: [
-    "Jelaskan bagaimana sikap santun Sunan Gresik dalam berdakwah dapat kita teladani dalam kehidupan sehari-hari!",
-    "Jelaskan pengertian Moh Limo dan sebutkan kelima ajarannya!",
-    "Jelaskan bagaimana Sunan Giri memanfaatkan seni atau tembang sebagai sarana dakwah!",
-    "Jelaskan pesan atau ajaran yang terkandung dalam tembang Tombo Ati!",
-    "Sebutkan alat musik dan peninggalan Sunan Drajat yang kamu ketahui, kemudian jelaskan salah satu bentuk keteladanan Sunan Drajat dalam kehidupan sosial!",
-  ],
-  keys: {
-    pg: ["B","A","B","C","B","A","B","B","C","A","B","A","B","B","A","B","B","A","B","A","B","A","A","A"],
-    isian: ["Maulana Malik Ibrahim","Istisqa","Moh Limo","Ampel Denta","Raden Paku/Joko Samudro/Ainul Yaqin","Cublak-Cublak Suweng/Padhang Bulan/Gula Ganti","Raden Makdum Ibrahim","Sunan Ampel/Raden Rahmat","bil hikmah","Singo Mengkok"],
-    uraian: [
-      "Berdakwah dengan santun, sabar, tidak memaksa, menghargai masyarakat, serta memberikan teladan melalui perilaku yang baik.",
-      "Moh Limo adalah lima larangan Sunan Ampel, yaitu: Moh main = tidak berjudi; Moh ngombe = tidak minum minuman keras; Moh maling = tidak mencuri; Moh madat = tidak menggunakan madat/candu; Moh madon = tidak berzina.",
-      "Sunan Giri menggunakan tembang, permainan anak, dan seni sebagai media dakwah agar ajaran Islam mudah diterima masyarakat, terutama anak-anak.",
-      "Tombo Ati berisi nasihat untuk memperbaiki hati dan mendekatkan diri kepada Allah, antara lain melalui membaca Al-Qur'an, mendirikan salat malam, berkumpul dengan orang saleh, berpuasa, dan memperbanyak zikir/ibadah.",
-      "Salah satu peninggalan Sunan Drajat adalah gamelan Singo Mengkok. Keteladannya antara lain peduli kepada orang miskin, suka membantu, mengajarkan gotong royong, dan berusaha meningkatkan kesejahteraan masyarakat. Sunan Drajat juga dikenal menggunakan seni/tembang sebagai sarana dakwah.",
-    ],
-  }
-};
-
-// ---- STATE ----
-let state = { section: 0, answered: { pg: {}, isian: {}, uraian: {} }, score: { pg: 0, isian: 0, uraian: 0 }, total: 24 };
-
-// ---- Mulai ----
-document.addEventListener('DOMContentLoaded', () => {
-  renderSection(0);
-});
-
-function renderSection(s) {
-  state.section = s;
-  const wrap = document.querySelector('.section');
-  if (s === 0) { wrap.innerHTML = pgHTML(); }
-  else if (s === 1) { wrap.innerHTML = isianHTML(); }
-  else if (s === 2) { wrap.innerHTML = uraianHTML(); }
-  updateProgress();
-}
-
-function pgHTML() {
-  let h = `<div class="no">A. Pilihan Ganda</div>`;
-  for (let i=0; i<24; i++) {
-    h += `<div class="q" data-q="${i+1}">
-      <div class="stem"><span class="no-badge">${i+1}</span> ${SOAL.pg[i]}</div>
-      <div class="options">
-        <div class="opt" data-v="A"><div class="letter">A</div>A. ${getPG(i,0)}</div>
-        <div class="opt" data-v="B"><div class="letter">B</div>B. ${getPG(i,1)}</div>
-        <div class="opt" data-v="C"><div class="letter">C</div>C. ${getPG(i,2)}</div>
-        <div class="opt" data-v="D"><div class="letter">D</div>D. ${getPG(i,3)}</div>
-      </div>
-    </div>`;
-  }
-  return h;
-}
-
-function getPG(i, idx) {
-  const keys = SOAL.keys.pg;
-  // Placeholder -> actual options from context (hardcoded from question set)
-  const options = [
-    ["A. Raden Paku","B. Maulana Malik Ibrahim","C. Raden Makdum Ibrahim","D. Raden Qasim"],
-    ["A. Gresik dan sekitarnya","B. Cirebon dan Banten","C. Demak dan Kudus","D. Tubuan dan Lamongan"],
-    ["A. memaksa masyarakat masuk Islam","B. berdakwah dengan santun dan memberi teladan","C. melarang semua budaya masyarakat","D. menggunakan kekerasan"],
-    ["A. salat tahajud","B. salat jenazah","C. salat istisqa","D. salat gerhana"],
-    ["A. keras dan mudah marah","B. santun dan menghargai masyarakat","C. suka memaksakan kehendak","D. menjauhi masyarakat"],
-    ["A. Raden Rahmat","B. Raden Paku","C. Raden Qasim","D. Raden Makdum Ibrahim"],
-    ["A. Giri Kedaton","B. Ampel Denta","C. Demak","D. Kadilangu"],
-    ["A. lima kewajiban","B. lima larangan","C. lima rukun","D. lima nasihat"],
-    ["A. tidak mencuri","B. tidak mabuk","C. tidak berjudi","D. tidak berzina"],
-    ["A. tidak mencuri","B. tidak berjudi","C. tidak mabuk","D. tidak berzina"],
-    ["A. tidak berjudi","B. tidak menggunakan madat/candu","C. tidak mencuri","D. tidak berzina"],
-    ["A. menyampaikan ajaran Islam dengan menyesuaikan pendekatan budaya masyarakat","B. menghapus seluruh kebudayaan masyarakat","C. melarang masyarakat berkumpul","D. hanya berdakwah kepada bangsawan"],
-    ["A. Raden Rahmat","B. Raden Paku","C. Raden Qasim","D. Raden Syarifuddin"],
-    ["A. lahir di daerah pegunungan","B. ditemukan di tengah laut/samudra","C. tinggal di Ampel Denta","D. menjadi pemimpin kerajaan"],
-    ["A. permainan dan tembang anak-anak","B. peperangan","C. perdagangan senjata","D. hukuman"],
-    ["A. Sunan Ampel dan Nyai Ageng Manila","B. Maulana Ishaq dan Dewi Sekardadu","C. Sunan Bonang dan Dewi Hirah","D. Raden Patah dan Nyai Ageng Maloka"],
-    ["A. nama sebuah sungai","B. tempat dakwahnya yang berada di daerah tinggi/bukit","C. nama kerajaan di Cirebon","D. nama gurunya"],
-    ["A. Cublak-Cublak Suweng","B. Tombo Ati","C. Pangkur","D. Ilir-Ilir"],
-    ["A. tidak jujur dalam berdagang","B. jujur dan suka menolong","C. suka meremehkan orang lain","D. malas belajar"],
-    ["A. Tombo Ati","B. Cublak-Cublak Suweng","C. Pangkur","D. Jamuran"],
-    ["A. Raden Rahmat","B. Raden Makdum Ibrahim","C. Raden Paku","D. Raden Qasim"],
-    ["A. Sunan Ampel","B. Sunan Giri","C. Sunan Drajat","D. Sunan Kalijaga"],
-    ["A. memperbanyak membaca Al-Qur'an","B. memperbanyak bermain","C. menghindari belajar","D. mengejar kekayaan"],
-    ["A. belajar agama sejak kecil dan terus memperdalam ilmu","B. hanya belajar ketika diperintah","C. tidak mau berguru","D. menghindari perjalanan untuk mencari ilmu"],
-  ];
-  return options[idx];
-}
-
-function isianHTML() {
-  let h = `<div class="no">B. Isian</div>`;
-  for (let i=0; i<10; i++) {
-    h += `<div class="q isian" data-q="${i+31}">
-      <div class="stem"><span class="no-badge">${i+31}</span> ${SOAL.isian[i]}</div>
-      <input class="input-box" type="text" data-q="${i+31}" data-val="" placeholder="Ketik jawaban...">
-    </div>`;
-  }
-  return h;
-}
-
-function uraianHTML() {
-  let h = `<div class="no">C. Uraian</div>`;
-  for (let i=0; i<5; i++) {
-    h += `<div class="q uraian" data-q="${i+41}">
-      <div class="stem"><span class="no-badge">${i+41}</span> ${SOAL.uraian[i]}</div>
-      <textarea class="uraian-box" data-q="${i+41}" placeholder="Tulis jawabanmu..."></textarea>
-    </div>`;
-  }
-  return h;
-}
-
-function updateProgress() {
-  const total = state.total;
-  const answered = state.answered.pg ? Object.keys(state.answered.pg).length + Object.keys(state.answered.isian).length + Object.keys(state.answered.uraian).length : 0;
-  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressPercent').textContent = pct;
-  document.getElementById('progressLabel').textContent = `Posting Latihan (${answered}/${total})`;
-}
-
-// ---- Pertanyaan ----
-function nextSection() {
-  if (state.section === 0) { renderSection(1); }
-  else if (state.section === 1) { renderSection(2); }
-  else { finish(); }
-}
-
-function finish() {
-  let totalAnswered = 0;
-  totalAnswered += Object.keys(state.answered.pg).length;
-  totalAnswered += Object.keys(state.answered.isian).length;
-  totalAnswered += Object.keys(state.answered.uraian).length;
-  const score = 0; // computed later
-  document.querySelector('.result').classList.add('show');
-  document.getElementById('score').textContent = score;
-  document.getElementById('resultMsg').textContent = `Anda menjawab ${totalAnswered} soal.`;
-}
-
-// ---- Event listeners ----
-document.addEventListener('click', function(e) {
-  const t = e.target;
-  // Pilihan ganda
-  const opt = t.closest('.opt');
-  if (opt && opt.dataset.v) {
-    const q = opt.closest('.q');
-    const qId = q.dataset.q;
-    const val = opt.dataset.v;
-    if (state.answered.pg[qId] === undefined) {
-      state.answered.pg[qId] = val;
-      // Mark all options in this question
-      q.querySelectorAll('.opt').forEach(o => o.classList.remove('answered', 'correct', 'wrong'));
-      const isCorrect = val === SOAL.keys.pg[qId-1];
-      opt.classList.add('answered', isCorrect ? 'correct' : 'wrong');
-      if (isCorrect) state.score.pg++;
-      else {
-        // highlight correct
-        const correctOpt = q.querySelector(`[data-v="${SOAL.keys.pg[qId-1]}"]`);
-        if (correctOpt) correctOpt.classList.add('correct');
-      }
-    } else {
-      // Already answered -> reselect
-      const prev = state.answered.pg[qId];
-      const prevOpt = q.querySelector(`[data-v="${prev}"]`);
-      if (prevOpt) prevOpt.classList.remove('answered', 'correct', 'wrong');
-      const isCorrect = val === SOAL.keys.pg[qId-1];
-      opt.classList.add('answered', 'selected', isCorrect ? 'correct' : 'wrong');
-      if (isCorrect) state.score.pg++;
-      else {
-        const correctOpt = q.querySelector(`[data-v="${SOAL.keys.pg[qId-1]}"]`);
-        if (correctOpt) correctOpt.classList.add('correct');
-      }
-      state.answered.pg[qId] = val;
-    }
-    updateProgress();
-  }
-});
-
-document.addEventListener('input', function(e) {
-  const t = e.target;
-  if (t.classList.contains('input-box')) {
-    const qId = t.dataset.q;
-    const val = t.value.trim();
-    if (state.answered.isian[qId] === undefined) {
-      // per-hitungan langsung
-      const key = SOAL.keys.isian[qId-31];
-      if (key && val.toLowerCase() === key.toLowerCase()) {
-        t.classList.add('correct');
-        state.score.isian++;
-      } else {
-        t.classList.add('wrong');
-      }
-      state.answered.isian[qId] = val;
-    }
-    updateProgress();
-  }
-});
-
-document.addEventListener('input', function(e) {
-  const t = e.target;
-  if (t.classList.contains('uraian-box')) {
-    const qId = t.dataset.q;
-    const val = t.value.trim();
-    if (state.answered.uraian[qId] === undefined) {
-      // Percepatan: tidak otomatis cek, tunggu tombol kunci
-      t.classList.remove('correct', 'wrong');
-      state.answered.uraian[qId] = val;
-    }
-    updateProgress();
-  }
-});
-
-// ---- Kunci jawaban (sembunyi) ----
-function toggleKey() {
-  const el = document.querySelector('.key-hidden');
-  if (el) {
-    if (el.style.display === 'none') {
-      el.style.display = 'block';
-      el.textContent = '▲ Kunci Jawaban (klik untuk sembunyikan)';
-    } else {
-      el.style.display = 'none';
-      el.textContent = '▼ Lihat Kunci Jawaban (klik untuk melihat)';
-    }
-  }
-}
-
-// ---- Tombol submit ----
-document.querySelector('.actions').innerHTML =
-  `<button class="btn success" onclick="finish()">✅ Kirim Jawaban</button>
-   <button class="btn ghost" onclick="document.location='index.html'">↩ Ulangi Latihan</button>`;
-</script>
 </body>
 </html>
