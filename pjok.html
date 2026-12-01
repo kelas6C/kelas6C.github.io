@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>Latihan PJOK - Kelas 6C MIS Munggur</title>
+<link rel="icon" type="image/jpeg" href="icon.jpg">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:linear-gradient(180deg,#eef7ff,#fff 50%,#f0fdf4);}
+.top{height:8px;background:linear-gradient(90deg,#2563eb,#7c3aed,#f59e0b,#16a34a)}
+.wrap{width:min(980px,92%);margin:auto} header{padding:24px 0 16px}
+.hero{background:#fff;border:2px solid #dbeafe;border-radius:26px;padding:20px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 28px rgba(37,99,235,.12)}
+.logo{width:78px;height:78px;object-fit:cover;border-radius:20px;border:4px solid #dbeafe}
+.fallback{width:78px;height:78px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:900;font-size:28px}
+h1{margin:0;font-size:clamp(25px,5vw,40px)} .sub{margin:7px 0 0;color:#64748b}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .badge{padding:7px 11px;border-radius:99px;background:#eff6ff;color:#1e40af;font-size:13px;font-weight:800;border:1px solid #bfdbfe}
+.badge.g{background:#f0fdf4;color:#166534;border-color:#bbf7d0} .intro{margin:16px 0;padding:16px 18px;background:#fff;border-left:6px solid #fbbf24;border-radius:18px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.progress-wrap{position:sticky;top:0;z-index:10;background:rgba(248,251,255,.95);backdrop-filter:blur(8px);padding:9px 0;border-bottom:1px solid #e2e8f0}
+.progress-info{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#64748b;margin-bottom:5px} .progress{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden} .bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:.25s}
+.section{margin:20px 0;background:#fff;border:2px solid #dbeafe;border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(37,99,235,.09)} .st{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:21px} .sn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.question{padding:17px 0;border-top:1px dashed #cbd5e1} .question:first-of-type{border-top:0} .q-title{font-weight:850;line-height:1.5;margin-bottom:12px} .q-number{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:7px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin:8px 0;border:1.5px solid #e2e8f0;border-radius:12px;cursor:pointer;transition:.15s;background:#fff}
+.option:hover{background:#f8fbff;border-color:#93c5fd} .option input{margin-top:4px;accent-color:#2563eb} .option.locked{cursor:not-allowed}
+.correct{background:#dcfce7!important;border-color:#22c55e!important;color:#166534} .wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b}
+.feedback{min-height:22px;margin-top:8px;font-weight:800;font-size:14px} .feedback.ok{color:#15803d} .feedback.no{color:#b91c1c}
+.fill-row{display:flex;gap:8px} .fill-input,textarea{width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:12px;font:inherit;outline:none} .fill-input:focus,textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}
+.lock-btn{border:0;border-radius:12px;padding:11px 15px;background:#2563eb;color:#fff;font-weight:900;cursor:pointer;white-space:nowrap} .lock-btn:disabled{background:#94a3b8;cursor:not-allowed}
+textarea{min-height:120px;resize:vertical} .essay-lock{margin-top:9px}
+.result{display:none;margin:20px 0 35px;padding:22px;border-radius:24px;background:#fff;border:2px solid #bbf7d0;box-shadow:0 10px 28px rgba(22,163,74,.1)} .result.show{display:block}
+.score{font-size:54px;font-weight:950;color:#16a34a;line-height:1;margin:8px 0} .muted{color:#64748b} footer{text-align:center;color:#64748b;padding:0 0 35px;font-size:13px}
+@media(max-width:600px){.hero{padding:16px;gap:12px}.logo,.fallback{width:62px;height:62px;border-radius:16px}.section{padding:14px}.fill-row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="top"></div>
+<header class="wrap">
+ <div class="hero">
+  <img class="logo" src="icon.jpg" alt="Ikon Kelas 6C" onerror="this.style.display='none';document.getElementById('fbLogo').style.display='grid'">
+  <div id="fbLogo" class="fallback" style="display:none">6C</div>
+  <div><h1>Latihan PJOK</h1><p class="sub">Kelas 6C • MIS Munggur</p>
+   <div class="badges"><span class="badge">Tahun Pelajaran 2026/2027</span><span class="badge">45 Soal</span><span class="badge g">Jawaban Sekali Kunci</span></div>
+  </div>
+ </div>
+ <div class="intro"><b>Materi dari kisi-kisi:</b> permainan bola tangan, permainan bola voli, permainan bola kecil (rounders) dan teknik melempar/menangkap bola, serta pencak silat. Setiap jawaban yang sudah dikunci tidak dapat diubah.</div>
+</header>
+<div class="progress-wrap"><div class="wrap"><div class="progress-info"><span>Soal terkunci</span><span id="pt">0 / 45</span></div><div class="progress"><div id="bar" class="bar"></div></div></div></div>
+<main class="wrap">
+ <div id="quiz"></div>
+ <section class="result" id="result">
+  <h2>Hasil Latihan</h2><div id="resultName"></div><div class="score" id="score">0</div>
+  <div id="detail"></div>
+  <p class="muted">Nilai otomatis dihitung dari 40 soal objektif (30 pilihan ganda + 10 isian). Soal uraian nomor 41–45 sudah dikunci tetapi perlu diperiksa secara manual.</p>
+ </section>
+</main>
+<footer class="wrap">Kelas 6C MIS Munggur • Latihan PJOK</footer>
+
+<script>
+const Q=[
+[1,'pg','Permainan bola tangan (handball) termasuk jenis permainan ...',['invasif','net','individu','tradisional'],0],
+[2,'pg','Jumlah pemain bola tangan di lapangan untuk setiap tim adalah ...',['5 orang','6 orang','7 orang','8 orang'],2],
+[3,'pg','Pemain bola tangan maksimal memegang bola selama ... detik sebelum mengoper atau memantulkannya.',['2','3','5','10'],1],
+[4,'pg','Teknik melempar bola kepada teman satu tim dalam bola tangan disebut ...',['catching','passing','dribbling','shooting'],1],
+[5,'pg','Teknik menghentikan laju bola yang dioper teman disebut ...',['catching','passing','shooting','smash'],0],
+[6,'pg','Membawa bola dengan cara memantulkannya sambil berjalan atau berlari disebut ...',['passing','catching','dribbling','blocking'],2],
+[7,'pg','Tujuan shooting dalam bola tangan adalah ...',['menguasai net','mencetak gol','menghentikan permainan','menghindari lawan'],1],
+[8,'pg','Organisasi internasional bola tangan adalah ...',['FIFA','IHF','FIVB','IPSI'],1],
+[9,'pg','Bola voli termasuk permainan ...',['invasif','net','bela diri','atletik'],1],
+[10,'pg','Jumlah pemain bola voli dalam satu tim di lapangan adalah ...',['5 orang','6 orang','7 orang','8 orang'],1],
+[11,'pg','Pukulan pertama dari belakang garis akhir untuk memulai permainan bola voli disebut ...',['smash','passing atas','servis','tangkisan'],2],
+[12,'pg','Pada passing atas, posisi kedua tangan berada di ...',['depan dada','samping pinggang','atas dahi','belakang kepala'],2],
+[13,'pg','Pukulan keras menukik ke area lawan untuk mencetak poin disebut ...',['servis','smash','passing','catching'],1],
+[14,'pg','Sikap awal passing atas: kedua kaki ...',['rapat dan lurus','dibuka selebar bahu dan lutut sedikit ditekuk','satu kaki diangkat','menyilang'],1],
+[15,'pg','Pada passing atas, ibu jari dan telunjuk membentuk ...',['lingkaran','persegi','segitiga','garis lurus'],2],
+[16,'pg','Saat mendorong bola pada passing atas, digunakan ...',['telapak kaki','ruas-ruas jari tangan','kepala','siku saja'],1],
+[17,'pg','Rounders adalah permainan beregu dengan cara ...',['menendang bola ke gawang','memukul bola kecil menggunakan tongkat pemukul','melempar cakram','memantulkan bola melewati net'],1],
+[18,'pg','Yang termasuk teknik melempar bola adalah ...',['melambung, mendatar, dan menyusur tanah','smash, servis, dan passing','tendangan, pukulan, dan tangkisan','dribbling, catching, dan shooting'],0],
+[19,'pg','Saat menangkap bola, pandangan mata sebaiknya ...',['ke arah teman','ke arah datangnya bola','ke tanah','ke belakang'],1],
+[20,'pg','Saat menangkap bola lambung, pemain bergerak menuju ...',['arah datangnya bola dan titik jatuhnya bola','garis samping saja','arah berlawanan dengan bola','tengah lapangan tanpa melihat bola'],0],
+[21,'pg','Saat menangkap bola menyusur tanah, posisi tubuh yang tepat adalah ...',['berdiri tegak','kaki dibuka selebar bahu dan lutut direndahkan','duduk bersila','melompat'],1],
+[22,'pg','Pencak silat merupakan warisan budaya yang berasal dan berkembang dari ...',['Indonesia','Jepang','Brasil','Amerika Serikat'],0],
+[23,'pg','Organisasi induk pencak silat di Indonesia adalah ...',['IHF','FIVB','IPSI','PSSI'],2],
+[24,'pg','Serangan pencak silat yang menggunakan kaki disebut ...',['pukulan','tendangan','tangkisan','elakan'],1],
+[25,'pg','Serangan pencak silat yang menggunakan tangan disebut ...',['pukulan','tendangan','smash','servis'],0],
+[26,'pg','Fungsi tangkisan dalam pencak silat adalah ...',['menambah kecepatan','menahan, membendung, atau mengalihkan serangan lawan','mencetak gol','memukul bola'],1],
+[27,'pg','Tangkisan bawah digunakan untuk menghindari serangan ke bagian ...',['kepala','tubuh bagian bawah','bahu','tangan'],1],
+[28,'pg','Macam-macam tangkisan dalam pencak silat adalah ...',['atas, bawah, dalam, dan luar','servis, smash, passing, catching','passing, dribbling, shooting, catching','lambung, mendatar, bawah'],0],
+[29,'pg','Pertandingan pencak silat ditentukan berdasarkan ...',['babak','set','inning','putaran lapangan'],0],
+[30,'pg','Perbedaan yang tepat antara bola tangan dan bola voli adalah ...',['Bola tangan memakai net, bola voli memakai gawang','Bola tangan 7 pemain per tim, bola voli 6 pemain per tim','Keduanya 7 pemain','Keduanya permainan invasi'],1],
+[31,'is','Singkatan dari International Handball Federation adalah ...',['IHF']],
+[32,'is','Teknik membawa bola dengan memantulkannya dalam bola tangan disebut ...',['dribbling','dribble']],
+[33,'is','Pukulan pertama untuk memulai permainan bola voli disebut ...',['servis','service']],
+[34,'is','Pukulan keras menukik dalam bola voli disebut ...',['smash']],
+[35,'is','Permainan beregu dengan memukul bola kecil menggunakan tongkat disebut ...',['rounders']],
+[36,'is','Tiga jenis lemparan bola adalah melambung, mendatar, dan ...',['menyusur tanah']],
+[37,'is','Organisasi induk pencak silat di Indonesia adalah ...',['IPSI']],
+[38,'is','Serangan pencak silat menggunakan kaki disebut ...',['tendangan']],
+[39,'is','Serangan pencak silat menggunakan tangan disebut ...',['pukulan']],
+[40,'is','Jumlah pemain bola voli dalam satu tim di lapangan adalah ... orang.',['6','enam']],
+[41,'es','Jelaskan perbedaan bola tangan dan bola voli berdasarkan jenis permainan, cara mencetak poin, dan jumlah pemain.'],
+[42,'es','Jelaskan langkah-langkah melakukan passing atas dalam permainan bola voli secara berurutan.'],
+[43,'es','Sebutkan dan jelaskan tiga teknik melempar bola dalam permainan rounders.'],
+[44,'es','Jelaskan fungsi tangkisan dalam pencak silat dan sebutkan macam-macam tangkisan yang kamu ketahui.'],
+[45,'es','Jelaskan cara menangkap bola lambung dan bola menyusur tanah dengan benar.']
+];
+
+const locked=new Set(), correctCount={mc:0,fill:0};
+const quiz=document.getElementById('quiz');
+
+function norm(s){return String(s).toLowerCase().replace(/,/g,'.').replace(/\s+/g,' ').trim();}
+
+function render(){
+  let last='';
+  let s='';
+  Q.forEach(x=>{
+    if(x[1]!==last){
+      if(x[1]==='pg') s+='<section class="section"><h2 class="st"><span class="sn">A</span>Pilihan Ganda</h2>';
+      else if(x[1]==='is') s+='<section class="section"><h2 class="st"><span class="sn">B</span>Isian</h2>';
+      else s+='<section class="section"><h2 class="st"><span class="sn">C</span>Uraian</h2>';
+      last=x[1];
+    }
+    s+=`<div class="question" id="qbox${x[0]}">
+      <div class="q-title"><span class="q-number">${x[0]}</span>${x[2]}</div>`;
+    if(x[1]==='pg'){
+      s+='<div class="options">';
+      x[3].forEach((o,i)=>{
+        s+=`<label class="option"><input type="radio" name="q${x[0]}" value="${'ABCD'[i]}" onchange="lockMC(${x[0]},'${'ABCD'[x[4]]}')"><span>${'ABCD'[i]}. ${o}</span></label>`;
+      });
+      s+='</div><div class="feedback" id="fb'+x[0]+'"></div>';
+    }else if(x[1]==='is'){
+      s+=`<div class="fill-row"><input class="fill-input" id="a${x[0]}" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(${x[0]})">Kunci</button></div>
+      <div class="feedback" id="fb${x[0]}"></div>`;
+    }else{
+      s+=`<textarea id="a${x[0]}" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(${x[0]})">Kunci Jawaban</button>
+      <div class="feedback" id="fb${x[0]}"></div>`;
+    }
+    s+='</div>';
+    if((x[1]==='pg' && x[0]===30)||(x[1]==='is' && x[0]===40)||(x[1]==='es' && x[0]===45)) s+='</section>';
+  });
+  quiz.innerHTML=s;
+}
+
+function lockMC(n,key){
+  const box=document.getElementById('qbox'+n);
+  if(locked.has(n)) return;
+  const selected=document.querySelector('input[name="q'+n+'"]:checked');
+  if(!selected) return;
+  locked.add(n);
+  box.querySelectorAll('input').forEach(x=>x.disabled=true);
+  box.querySelectorAll('.option').forEach(x=>x.classList.add('locked'));
+  box.querySelectorAll('.option').forEach(x=>{
+    const input=x.querySelector('input');
+    if(input.value===key) x.classList.add('correct');
+    else if(input.checked) x.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb'+n);
+  if(selected.value===key){correctCount.mc++;fb.textContent='✓ Benar';fb.className='feedback ok';}
+  else{fb.textContent='✗ Salah. Jawaban benar ditandai hijau.';fb.className='feedback no';}
+  update();
+}
+
+function lockFill(n){
+  if(locked.has(n)) return;
+  const item=Q[n-1], input=document.getElementById('a'+n), val=norm(input.value);
+  if(!val){alert('Tulis jawaban terlebih dahulu.');return;}
+  locked.add(n);
+  input.disabled=true;
+  input.parentElement.querySelector('button').disabled=true;
+  const ok=item[3].some(k=>norm(k)===val);
+  const fb=document.getElementById('fb'+n);
+  if(ok){correctCount.fill++;input.classList.add('correct');fb.textContent='✓ Benar';fb.className='feedback ok';}
+  else{input.classList.add('wrong');fb.textContent='✗ Salah. Jawaban yang benar: '+item[3][0];fb.className='feedback no';}
+  update();
+}
+
+function lockEssay(n){
+  if(locked.has(n)) return;
+  const input=document.getElementById('a'+n);
+  if(!input.value.trim()){alert('Tulis jawaban terlebih dahulu.');return;}
+  locked.add(n);
+  input.disabled=true;
+  document.querySelector('#qbox'+n+' .lock-btn').disabled=true;
+  const fb=document.getElementById('fb'+n);
+  fb.textContent='✓ Jawaban dikunci. Periksa dengan guru.';
+  fb.className='feedback ok';
+  update();
+}
+
+function update(){
+  document.getElementById('pt').textContent=locked.size+' / 45';
+  document.getElementById('bar').style.width=(locked.size/45*100)+'%';
+  if(locked.size===45) showResult();
+}
+
+function showResult(){
+  const total=correctCount.mc+correctCount.fill;
+  const score=Math.round(total/40*100);
+  document.getElementById('score').textContent=score;
+  document.getElementById('resultName').innerHTML='<b>Hasil selesai</b>';
+  document.getElementById('detail').innerHTML=total+' benar dari 40 soal objektif.';
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+render();
+update();
+
+</script>
+</body>
+</html>
