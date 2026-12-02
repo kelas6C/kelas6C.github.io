@@ -57,7 +57,7 @@ const pg=[
 ['Contoh sikap yang sesuai dengan ajaran sosial Sunan Drajat adalah ....',['membiarkan tetangga kesusahan','membantu orang yang membutuhkan','hanya membantu orang kaya','tidak peduli terhadap lingkungan']],
 ['Salah satu usaha Sunan Drajat dalam meningkatkan kesejahteraan masyarakat adalah ....',['mengajarkan gotong royong dan kepedulian sosial','mengajarkan hidup bermalas-malasan','melarang masyarakat bekerja','mengutamakan kepentingan pribadi']]
 ];
-const key='BABCBABBCABABBBBAABAAAABABAA'.replace(/\s/g,'');
+const key='BABCBABBCABABBABBABABAAAABAABA';
 const isian=[
 ['Nama lain Sunan Gresik adalah ....',['maulana malik ibrahim']],['Salat yang dilakukan ketika terjadi kekeringan dan memohon turunnya hujan disebut salat ....',['istisqa','istisqo']],['Lima larangan yang diajarkan Sunan Ampel dikenal dengan istilah ....',['moh limo']],['Nama pusat dakwah Sunan Ampel adalah ....',['ampel denta','ampel']],['Salah satu nama lain Sunan Giri adalah ....',['raden paku','joko samudro','joko samudra','ainul yaqin']],['Salah satu media dakwah Sunan Giri yang berupa lagu atau tembang adalah ....',['cublak-cublak suweng','cublak cublak suweng','padhang bulan','padang bulan','jamuran']],['Nama asli Sunan Bonang adalah ....',['raden makdum ibrahim','makdum ibrahim']],['Sunan Bonang adalah putra dari ....',['sunan ampel','raden rahmat']],['Metode dakwah Sunan Drajat yang berarti berdakwah dengan cara bijaksana disebut dakwah ....',['bil hikmah','bil-hikmah']],['Salah satu peninggalan Sunan Drajat berupa alat musik adalah gamelan ....',['singo mengkok']]
 ];
@@ -71,7 +71,7 @@ html+='<section class="card"><h2 class="sect"><span>B</span>Isian</h2>';
 isian.forEach((x,i)=>{let n=i+31;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${esc(x[0])}</div><input class="answer" data-q="${n}" placeholder="Tulis jawaban..." autocomplete="off"></div>`});html+='</section>';
 html+='<section class="card"><h2 class="sect"><span>C</span>Uraian</h2>';
 uraian.forEach((x,i)=>{let n=i+41;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${esc(x)}</div><textarea class="answer essay" data-q="${n}" placeholder="Tulis jawabanmu..."></textarea><button class="lockbtn" type="button" data-lock="${n}">Kunci Jawaban</button><span class="feedback" data-feedback="${n}"></span></div>`});html+='</section>';app.innerHTML=html;
-function norm(s){return s.toLowerCase().replace(/[.,!?;:()'"“”]/g,' ').replace(/\s+/g,' ').trim()}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:()'\"“”]/g,' ').replace(/\s+/g,' ').trim()}
 let locked=new Set();
 function progress(){
   const d=locked.size;
