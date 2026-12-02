@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>Latihan IPAS - Kelas 6C MIS Munggur</title>
+<link rel="icon" type="image/jpeg" href="icon.jpg">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:linear-gradient(180deg,#eef7ff,#fff 50%,#f0fdf4);}
+.top{height:8px;background:linear-gradient(90deg,#2563eb,#7c3aed,#f59e0b,#16a34a)}
+.wrap{width:min(980px,92%);margin:auto} header{padding:24px 0 16px}
+.hero{background:#fff;border:2px solid #dbeafe;border-radius:26px;padding:20px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 28px rgba(37,99,235,.12)}
+.logo{width:78px;height:78px;object-fit:cover;border-radius:20px;border:4px solid #dbeafe}
+.fallback{width:78px;height:78px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:900;font-size:28px}
+h1{margin:0;font-size:clamp(25px,5vw,40px)} .sub{margin:7px 0 0;color:#64748b}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .badge{padding:7px 11px;border-radius:99px;background:#eff6ff;color:#1e40af;font-size:13px;font-weight:800;border:1px solid #bfdbfe}
+.badge.g{background:#f0fdf4;color:#166534;border-color:#bbf7d0} .intro{margin:16px 0;padding:16px 18px;background:#fff;border-left:6px solid #fbbf24;border-radius:18px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.progress-wrap{position:sticky;top:0;z-index:10;background:rgba(248,251,255,.95);backdrop-filter:blur(8px);padding:9px 0;border-bottom:1px solid #e2e8f0}
+.progress-info{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#64748b;margin-bottom:5px} .progress{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden} .bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:.25s}
+.section{margin:20px 0;background:#fff;border:2px solid #dbeafe;border-radius:24px;padding:18px;box-shadow:0 10px 28px rgba(37,99,235,.09)} .st{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:21px} .sn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.question{padding:17px 0;border-top:1px dashed #cbd5e1} .question:first-of-type{border-top:0} .q-title{font-weight:850;line-height:1.5;margin-bottom:12px} .q-number{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:7px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin:8px 0;border:1.5px solid #e2e8f0;border-radius:12px;cursor:pointer;transition:.15s;background:#fff}
+.option:hover{background:#f8fbff;border-color:#93c5fd} .option input{margin-top:4px;accent-color:#2563eb} .option.locked{cursor:not-allowed}
+.correct{background:#dcfce7!important;border-color:#22c55e!important;color:#166534} .wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b}
+.feedback{min-height:22px;margin-top:8px;font-weight:800;font-size:14px} .feedback.ok{color:#15803d} .feedback.no{color:#b91c1c}
+.fill-row{display:flex;gap:8px} .fill-input,textarea{width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:12px;font:inherit;outline:none} .fill-input:focus,textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}
+.lock-btn{border:0;border-radius:12px;padding:11px 15px;background:#2563eb;color:#fff;font-weight:900;cursor:pointer;white-space:nowrap} .lock-btn:disabled{background:#94a3b8;cursor:not-allowed}
+textarea{min-height:120px;resize:vertical} .essay-lock{margin-top:9px}
+.result{display:none;margin:20px 0 35px;padding:22px;border-radius:24px;background:#fff;border:2px solid #bbf7d0;box-shadow:0 10px 28px rgba(22,163,74,.1)} .result.show{display:block}
+.score{font-size:54px;font-weight:950;color:#16a34a;line-height:1;margin:8px 0} .muted{color:#64748b} footer{text-align:center;color:#64748b;padding:0 0 35px;font-size:13px}
+@media(max-width:600px){.hero{padding:16px;gap:12px}.logo,.fallback{width:62px;height:62px;border-radius:16px}.section{padding:14px}.fill-row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="top"></div>
+<header class="wrap">
+ <div class="hero">
+  <img class="logo" src="icon.jpg" alt="Ikon Kelas 6C" onerror="this.style.display='none';document.getElementById('fbLogo').style.display='grid'">
+  <div id="fbLogo" class="fallback" style="display:none">6C</div>
+  <div><h1>Latihan IPAS</h1><p class="sub">Kelas 6C • MIS Munggur</p>
+   <div class="badges"><span class="badge">Tahun Pelajaran 2026/2027</span><span class="badge">45 Soal</span><span class="badge g">Jawaban Sekali Kunci</span></div>
+  </div>
+ </div>
+ <div class="intro"><b>Materi dari kisi-kisi:</b> urutan organ pencernaan manusia, pahlawan pada masa perlawanan terhadap penjajah, penyakit pada pernapasan manusia, upaya menjaga kesehatan sistem pencernaan, serta 7 zat gizi utama yang diperlukan tubuh. Setiap jawaban yang sudah dikunci tidak dapat diubah.</div>
+</header>
+<div class="progress-wrap"><div class="wrap"><div class="progress-info"><span>Soal terkunci</span><span id="pt">0 / 45</span></div><div class="progress"><div id="bar" class="bar"></div></div></div></div>
+<main class="wrap">
+ <div id="quiz"></div>
+ <section class="result" id="result">
+  <h2>Hasil Latihan</h2><div id="resultName"></div><div class="score" id="score">0</div>
+  <div id="detail"></div>
+  <p class="muted">Nilai otomatis dihitung dari 40 soal objektif (30 pilihan ganda + 10 isian). Soal uraian nomor 41–45 sudah dikunci tetapi perlu diperiksa secara manual.</p>
+ </section>
+</main>
+<footer class="wrap">Kelas 6C MIS Munggur • Latihan IPAS</footer>
+
+<script>
+const Q=[
+[1,'pg','Urutan organ pencernaan manusia yang benar dari awal hingga akhir adalah ...',['mulut - lambung - kerongkongan - usus halus - usus besar - rektum - anus','mulut - kerongkongan - lambung - usus halus - usus besar - rektum - anus','mulut - kerongkongan - usus halus - lambung - usus besar - rektum - anus','mulut - tenggorokan - lambung - usus besar - usus halus - rektum - anus'],1],
+[2,'pg','Organ pencernaan yang berfungsi menghubungkan mulut dengan lambung adalah ...',['tenggorokan','kerongkongan','usus halus','rektum'],1],
+[3,'pg','Setelah makanan dicerna di dalam lambung, makanan akan masuk ke ...',['kerongkongan','usus besar','usus halus','anus'],2],
+[4,'pg','Bagian akhir dari saluran pencernaan tempat keluarnya feses adalah ...',['rektum','usus besar','anus','lambung'],2],
+[5,'pg','Tempat penyimpanan sementara feses sebelum dikeluarkan melalui anus adalah ...',['usus halus','lambung','kerongkongan','rektum'],3],
+[6,'pg','Organ pencernaan yang terletak di antara lambung dan usus besar adalah ...',['kerongkongan','usus halus','rektum','mulut'],1],
+[7,'pg','Pahlawan nasional yang memimpin perlawanan terhadap penjajah Belanda di Pulau Jawa (Perang Jawa) adalah ...',['Tuanku Imam Bonjol','Kapitan Pattimura','Pangeran Diponegoro','Cut Nyak Dhien'],2],
+[8,'pg','Tuanku Imam Bonjol adalah pahlawan yang memimpin perlawanan terhadap penjajah di daerah ...',['Aceh','Sumatera Barat','Maluku','Jawa Tengah'],1],
+[9,'pg','Pahlawan yang memimpin perlawanan rakyat Maluku melawan penjajah Belanda adalah ...',['Kapitan Pattimura','Pangeran Diponegoro','Tuanku Imam Bonjol','Cut Nyak Dhien'],0],
+[10,'pg','Pahlawan wanita dari Aceh yang gigih berjuang melawan penjajah Belanda adalah ...',['R.A. Kartini','Dewi Sartika','Cut Nyak Dhien','Martha Christina Tiahahu'],2],
+[11,'pg','Berikut ini yang termasuk pahlawan pada masa perlawanan terhadap penjajah adalah ...',['Pangeran Diponegoro, Tuanku Imam Bonjol, Kapitan Pattimura, dan Cut Nyak Dhien','Ir. Soekarno, Drs. Moh. Hatta, Ki Hajar Dewantara, dan R.A. Kartini','B.J. Habibie, Jenderal Sudirman, Bung Tomo, dan Pattimura','Cut Nyak Dhien, R.A. Kartini, Dewi Sartika, dan Fatmawati'],0],
+[12,'pg','Asal daerah perjuangan Kapitan Pattimura adalah ...',['Aceh','Minangkabau','Ambon / Maluku','Yogyakarta'],2],
+[13,'pg','Penyakit pada sistem pernapasan manusia yang ditandai dengan penyempitan saluran napas sehingga penderita sesak napas adalah ...',['TBC','asma','pneumonia','bronkitis'],1],
+[14,'pg','Peradangan pada dinding saluran bronkus yang menyebabkan batuk berdahak disebut ...',['asma','pneumonia','bronkitis','TBC'],2],
+[15,'pg','Penyakit pernapasan yang disebabkan oleh infeksi bakteri Mycobacterium tuberculosis adalah ...',['asma','bronkitis','pneumonia','TBC'],3],
+[16,'pg','Peradangan pada paru-paru yang menyebabkan kantong udara (alveolus) terisi cairan atau nanah disebut ...',['pneumonia','asma','bronkitis','influenza'],0],
+[17,'pg','Berikut ini yang merupakan 4 jenis penyakit pada pernapasan manusia sesuai kisi-kisi adalah ...',['asma, pneumonia, bronkitis, dan TBC','diare, maag, tifus, dan usus buntu','asma, maag, TBC, dan anemia','pneumonia, diare, bronkitis, dan hipertensi'],0],
+[18,'pg','Salah satu upaya menjaga kesehatan sistem pencernaan adalah dengan mencukupi kebutuhan cairan tubuh, yaitu ...',['minum minuman bersoda setiap hari','cukupi minum air putih','minum es setelah makan pedas','mengurangi minum air saat makan'],1],
+[19,'pg','Selain mencukupi minum air putih dan makan makanan bergizi, upaya lain untuk menjaga kesehatan pencernaan adalah ...',['begadang setiap malam','olahraga secara teratur','makan terburu-buru','tidur setelah makan'],1],
+[20,'pg','Berikut ini yang bukan termasuk upaya menjaga kesehatan sistem pencernaan adalah ...',['cukupi minum air putih','makan makanan yang bergizi','olahraga teratur','sering menunda buang air besar dan jarang minum air'],3],
+[21,'pg','Makanan yang dikonsumsi untuk menjaga sistem pencernaan sebaiknya adalah makanan yang ...',['mahal dan cepat saji','bergizi seimbang','terlalu pedas dan asam','mengandung banyak pengawet'],1],
+[22,'pg','Jumlah zat gizi utama yang diperlukan oleh tubuh manusia adalah ...',['4 zat gizi','5 zat gizi','6 zat gizi','7 zat gizi'],3],
+[23,'pg','Zat gizi utama yang berfungsi sebagai sumber energi utama bagi tubuh adalah ...',['vitamin','karbohidrat','mineral','serat'],1],
+[24,'pg','Zat gizi yang berperan penting untuk pertumbuhan dan memperbaiki sel-sel tubuh yang rusak adalah ...',['protein','serat','air','karbohidrat'],0],
+[25,'pg','Zat gizi utama yang membantu melancarkan proses pencernaan dan mencegah sembelit adalah ...',['lemak','protein','serat','mineral'],2],
+[26,'pg','Selain karbohidrat, zat gizi yang berfungsi sebagai cadangan energi dan pelindung organ tubuh adalah ...',['vitamin','lemak','air','serat'],1],
+[27,'pg','Zat gizi yang berfungsi mengatur proses metabolisme tubuh dan menjaga daya tahan tubuh adalah ...',['karbohidrat dan lemak','vitamin dan mineral','serat dan lemak','protein dan karbohidrat'],1],
+[28,'pg','Komponen zat gizi utama yang berfungsi melarutkan zat gizi lain dan mengatur suhu tubuh adalah ...',['lemak','serat','air','protein'],2],
+[29,'pg','Manakah kelompok yang memuat 7 zat gizi utama yang diperlukan tubuh secara lengkap?',['karbohidrat, protein, lemak, vitamin, mineral, serat, air','karbohidrat, protein, gula, garam, vitamin, serat, air','protein, lemak, kalsium, zat besi, vitamin, serat, air','karbohidrat, lemak, oksigen, vitamin, mineral, serat, air'],0],
+[30,'pg','Nasi, roti, jagung, dan kentang merupakan sumber makanan yang kaya akan ...',['protein','vitamin','karbohidrat','mineral'],2],
+[31,'is','Organ pencernaan setelah kerongkongan adalah ...',['lambung']],
+[32,'is','Urutan organ pencernaan setelah usus halus adalah ...',['usus besar']],
+[33,'is','Bagian saluran pencernaan di antara usus besar dan anus adalah ...',['rektum']],
+[34,'is','Pahlawan dari Sumatera Barat yang memimpin Perang Padri adalah Tuanku ...',['imam bonjol']],
+[35,'is','Pahlawan perempuan yang berjuang melawan penjajah di Aceh adalah ...',['cut nyak dhien']],
+[36,'is','Penyakit pernapasan yang disebabkan oleh bakteri Mycobacterium tuberculosis disingkat ...',['tbc','tuberkulosis']],
+[37,'is','Penyakit peradangan pada saluran bronkus disebut ...',['bronkitis']],
+[38,'is','Untuk menjaga kesehatan pencernaan, kita harus mencukupi minum ...',['air putih','air']],
+[39,'is','Jumlah zat gizi utama yang diperlukan tubuh ada ... macam.',['7','tujuh']],
+[40,'is','Zat gizi utama yang berfungsi melancarkan buang air besar adalah ...',['serat']],
+[41,'es','Tuliskan urutan organ pencernaan manusia secara lengkap dari awal hingga akhir!'],
+[42,'es','Tuliskan 4 nama pahlawan pada masa perlawanan terhadap penjajah beserta daerah asalnya!'],
+[43,'es','Sebutkan 4 jenis penyakit pada pernapasan manusia dan jelaskan salah satunya secara singkat!'],
+[44,'es','Sebutkan 3 upaya yang dapat dilakukan untuk menjaga kesehatan sistem pencernaan!'],
+[45,'es','Sebutkan 7 zat gizi utama yang diperlukan oleh tubuh manusia!']
+];
+
+const locked=new Set(), correctCount={mc:0,fill:0};
+const quiz=document.getElementById('quiz');
+
+function norm(s){return String(s).toLowerCase().replace(/,/g,'.').replace(/\s+/g,' ').trim();}
+
+function render(){
+  let last='';
+  let s='';
+  Q.forEach(x=>{
+    if(x[1]!==last){
+      if(x[1]==='pg') s+='<section class="section"><h2 class="st"><span class="sn">A</span>Pilihan Ganda</h2>';
+      else if(x[1]==='is') s+='<section class="section"><h2 class="st"><span class="sn">B</span>Isian</h2>';
+      else s+='<section class="section"><h2 class="st"><span class="sn">C</span>Uraian</h2>';
+      last=x[1];
+    }
+    s+=`<div class="question" id="qbox${x[0]}">
+      <div class="q-title"><span class="q-number">${x[0]}</span>${x[2]}</div>`;
+    if(x[1]==='pg'){
+      s+='<div class="options">';
+      x[3].forEach((o,i)=>{
+        s+=`<label class="option"><input type="radio" name="q${x[0]}" value="${'ABCD'[i]}" onchange="lockMC(${x[0]},'${'ABCD'[x[4]]}')"><span>${'ABCD'[i]}. ${o}</span></label>`;
+      });
+      s+='</div><div class="feedback" id="fb'+x[0]+'"></div>';
+    }else if(x[1]==='is'){
+      s+=`<div class="fill-row"><input class="fill-input" id="a${x[0]}" type="text" placeholder="Tulis jawaban..." autocomplete="off">
+      <button class="lock-btn" onclick="lockFill(${x[0]})">Kunci</button></div>
+      <div class="feedback" id="fb${x[0]}"></div>`;
+    }else{
+      s+=`<textarea id="a${x[0]}" placeholder="Tulis jawabanmu..."></textarea>
+      <button class="lock-btn essay-lock" onclick="lockEssay(${x[0]})">Kunci Jawaban</button>
+      <div class="feedback" id="fb${x[0]}"></div>`;
+    }
+    s+='</div>';
+    if((x[1]==='pg' && x[0]===30)||(x[1]==='is' && x[0]===40)||(x[1]==='es' && x[0]===45)) s+='</section>';
+  });
+  quiz.innerHTML=s;
+}
+
+function lockMC(n,key){
+  const box=document.getElementById('qbox'+n);
+  if(locked.has(n)) return;
+  const selected=document.querySelector('input[name="q'+n+'"]:checked');
+  if(!selected) return;
+  locked.add(n);
+  box.querySelectorAll('input').forEach(x=>x.disabled=true);
+  box.querySelectorAll('.option').forEach(x=>x.classList.add('locked'));
+  box.querySelectorAll('.option').forEach(x=>{
+    const input=x.querySelector('input');
+    if(input.value===key) x.classList.add('correct');
+    else if(input.checked) x.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb'+n);
+  if(selected.value===key){correctCount.mc++;fb.textContent='✓ Benar';fb.className='feedback ok';}
+  else{fb.textContent='✗ Salah. Jawaban benar ditandai hijau.';fb.className='feedback no';}
+  update();
+}
+
+function lockFill(n){
+  if(locked.has(n)) return;
+  const item=Q[n-1], input=document.getElementById('a'+n), val=norm(input.value);
+  if(!val){alert('Tulis jawaban terlebih dahulu.');return;}
+  locked.add(n);
+  input.disabled=true;
+  input.parentElement.querySelector('button').disabled=true;
+  const ok=item[3].some(k=>norm(k)===val);
+  const fb=document.getElementById('fb'+n);
+  if(ok){correctCount.fill++;input.classList.add('correct');fb.textContent='✓ Benar';fb.className='feedback ok';}
+  else{input.classList.add('wrong');fb.textContent='✗ Salah. Jawaban yang benar: '+item[3][0];fb.className='feedback no';}
+  update();
+}
+
+function lockEssay(n){
+  if(locked.has(n)) return;
+  const input=document.getElementById('a'+n);
+  if(!input.value.trim()){alert('Tulis jawaban terlebih dahulu.');return;}
+  locked.add(n);
+  input.disabled=true;
+  document.querySelector('#qbox'+n+' .lock-btn').disabled=true;
+  const fb=document.getElementById('fb'+n);
+  fb.textContent='✓ Jawaban dikunci. Periksa dengan guru.';
+  fb.className='feedback ok';
+  update();
+}
+
+function update(){
+  document.getElementById('pt').textContent=locked.size+' / 45';
+  document.getElementById('bar').style.width=(locked.size/45*100)+'%';
+  if(locked.size===45) showResult();
+}
+
+function showResult(){
+  const total=correctCount.mc+correctCount.fill;
+  const score=Math.round(total/40*100);
+  document.getElementById('score').textContent=score;
+  document.getElementById('resultName').innerHTML='<b>Hasil selesai</b>';
+  document.getElementById('detail').innerHTML=total+' benar dari 40 soal objektif.';
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+render();
+update();
+
+</script>
+</body>
+</html>
