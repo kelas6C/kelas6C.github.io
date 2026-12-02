@@ -68,7 +68,7 @@ function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt
 let html='<section class="card"><h2 class="sect"><span>A</span>Pilihan Ganda</h2>';
 pg.forEach((x,i)=>{let n=i+1;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${esc(x[0])}</div>`;x[1].forEach((o,j)=>html+=`<label class="opt"><input type="radio" name="q${n}" value="${letters[j]}"> ${letters[j]}. ${esc(o)}</label>`);html+='</div>'});html+='</section>';
 html+='<section class="card"><h2 class="sect"><span>B</span>Isian</h2>';
-isian.forEach((x,i)=>{let n=i+31;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${esc(x[0])}</div><input class="answer" data-q="${n}" placeholder="Tulis jawaban..." autocomplete="off"></div>`});html+='</section>';
+isian.forEach((x,i)=>{let n=i+31;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${esc(x[0])}</div><input class="answer" data-q="${n}" placeholder="Tulis jawaban..." autocomplete="off"><button class="lockbtn" type="button" data-lock="${n}">Kunci Jawaban</button><span class="feedback" data-feedback="${n}"></span></div>`});html+='</section>';
 html+='<section class="card"><h2 class="sect"><span>C</span>Uraian</h2>';
 uraian.forEach((x,i)=>{let n=i+41;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${esc(x)}</div><textarea class="answer essay" data-q="${n}" placeholder="Tulis jawabanmu..."></textarea><button class="lockbtn" type="button" data-lock="${n}">Kunci Jawaban</button><span class="feedback" data-feedback="${n}"></span></div>`});html+='</section>';app.innerHTML=html;
 function norm(s){return s.toLowerCase().replace(/[.,!?;:()'\"“”]/g,' ').replace(/\s+/g,' ').trim()}
@@ -77,6 +77,36 @@ function progress(){
   const d=locked.size;
   document.getElementById('pt').textContent=`${d} / 45`;
   document.getElementById('bar').style.width=(d/45*100)+'%';
+}
+
+function lockQuestion(n, requireNonEmpty=true){
+  if(locked.has(n)) return false;
+  const field=document.querySelector(`[data-q="${n}"]`);
+  const btn=document.querySelector(`[data-lock="${n}"]`);
+  if(!field) return false;
+  if(!field.value.trim()){
+    if(requireNonEmpty) field.focus();
+    return false;
+  }
+  field.disabled=true;
+  if(btn) btn.disabled=true;
+  locked.add(n);
+  const feedback=document.querySelector(`[data-feedback="${n}"]`);
+  if(n<=40){
+    const item=isian[n-31];
+    const v=norm(field.value);
+    const ok=item[1].some(k=>v===norm(k)||v.includes(norm(k)));
+    field.classList.add(ok?'correct':'wrong');
+    if(feedback){
+      feedback.textContent=ok?'Benar':'Salah (Kunci: '+item[1][0]+')';
+      feedback.classList.add(ok?'correct':'wrong');
+    }
+  }else if(feedback){
+    feedback.textContent='Jawaban dikunci. Periksa uraian bersama guru.';
+    feedback.classList.add('correct');
+  }
+  progress();
+  return true;
 }
 
 // Pilihan ganda: satu klik langsung mengunci jawaban.
@@ -105,33 +135,16 @@ document.querySelectorAll('.opt input').forEach(input=>{
 document.querySelectorAll('.lockbtn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const n=Number(btn.dataset.lock);
-    if(locked.has(n)) return;
-    const field=document.querySelector(`[data-q="${n}"]`);
-    if(!field.value.trim()){
-      field.focus();
-      return;
-    }
-    field.disabled=true;
-    btn.disabled=true;
-    locked.add(n);
-    const feedback=document.querySelector(`[data-feedback="${n}"]`);
-    if(n<=40){
-      const item=isian[n-31];
-      const v=norm(field.value);
-      const ok=item[1].some(k=>v===norm(k)||v.includes(norm(k)));
-      field.classList.add(ok?'correct':'wrong');
-      feedback.textContent=ok?'Benar':'Salah';
-      feedback.classList.add(ok?'correct':'wrong');
-    }else{
-      feedback.textContent='Jawaban dikunci. Periksa uraian bersama guru.';
-      feedback.classList.add('correct');
-    }
-    progress();
+    lockQuestion(n, true);
   });
 });
 
 // Nama siswa tidak dihitung sebagai soal.
 document.getElementById('submit').onclick=()=>{
+  // Kunci otomatis soal isian/uraian yang sudah diisi tapi belum diklik tombol kuncinya
+  isian.forEach((x,i)=>lockQuestion(i+31, false));
+  uraian.forEach((x,i)=>lockQuestion(i+41, false));
+
   let c=0, answeredObjective=0;
   for(let i=1;i<=30;i++){
     const e=document.querySelector(`input[name=q${i}]:checked`);
