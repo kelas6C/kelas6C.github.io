@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Perlengkapan — MABIT Pemuda MTA Karanganyar 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-soft: #e8f5ee;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --info: #0284c7;
+      --info-soft: #e0f2fe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0b3d26 0%, #0f5132 60%, #156942 100%);
+      color: #fff;
+      padding: 20px 20px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .badge-org {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+    .topbar h1 {
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.88);
+    }
+    .event-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: -16px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary-light);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Form Input Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+    .col-2 { grid-column: span 2; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 860px) {
+      .col-4, .col-3, .col-2, .col-6 { grid-column: span 6; }
+    }
+    @media (max-width: 560px) {
+      .col-4, .col-3, .col-2, .col-6 { grid-column: span 12; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0b3d26; }
+    .btn-outline {
+      background: #fff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .btn-outline:hover { background: var(--surface-subtle); border-color: #94a3b8; }
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-soft:hover { background: #d5eedf; }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      padding: 5px 8px;
+    }
+    .btn-danger-ghost:hover { background: var(--danger-soft); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    /* Toolbar & Tabs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .view-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .filters input, .filters select {
+      width: auto;
+      min-width: 150px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .filters { width: 100%; justify-content: stretch; }
+      .filters input, .filters select { flex: 1; min-width: 120px; }
+    }
+
+    /* Group Sections */
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .group-header {
+      background: var(--surface-subtle);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .group-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-count {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Table */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fcfcfd;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.is-done td.item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    tr.is-done { background: #fafcfb; }
+
+    .chk-cell { width: 42px; text-align: center; }
+    .chk-box {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-light);
+      cursor: pointer;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill-seksi { background: var(--info-soft); color: var(--info); }
+    .pill-sesi { background: #f1f5f9; color: #334155; }
+    .pill-status-belum { background: #f1f5f9; color: #475569; }
+    .pill-status-siap { background: var(--primary-soft); color: var(--primary); }
+    .pill-status-pinjam { background: var(--accent-soft); color: #b45309; }
+    .pill-status-kembali { background: #e0e7ff; color: #3730a3; }
+
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state h3 { color: var(--text); font-size: 16px; margin-bottom: 6px; }
+    .empty-state p { font-size: 13.5px; margin-bottom: 14px; }
+
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar { background: #0f5132 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .container { margin-top: 12px; max-width: 100%; }
+      .group-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="badge-org">PEMUDA MTA PERWAKILAN KARANGANYAR • SIE PERLENGKAPAN</div>
+      <h1>Checklist Barang &amp; Sarpras MABIT 2026</h1>
+      <div class="event-meta">
+        <span>📅 Kamis, 31 Des 2026 – Jum'at, 1 Jan 2027 (16.30 WIB – selesai)</span>
+        <span>📍 Ponpes MTA Mojogedang (Edutorium Putri, Masjid Putri, Halaman &amp; Parkir)</span>
+        <span>👥 Target: ±700 Peserta</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Progres -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Item Terdata</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-sub">Seluruh seksi &amp; sesi</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sudah Siap / Terceklis</div>
+        <div class="stat-value" id="statDone" style="color: var(--primary-light);">0</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Belum Siap</div>
+        <div class="stat-value" id="statPending" style="color: var(--accent);">0</div>
+        <div class="stat-sub">Perlu pengadaan / dicek</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Status Pinjaman / Sewa</div>
+        <div class="stat-value" id="statLoan">0</div>
+        <div class="stat-sub">Wajib dikembalikan pasca acara</div>
+      </div>
+    </section>
+
+    <!-- Form Input Manual -->
+    <section class="card no-print">
+      <div class="card-header">
+        <div class="card-title" id="formTitle">➕ Tambah Barang Perlengkapan</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="loadTemplateData()" title="Isi otomatis contoh daftar barang sesuai proposal &amp; rundown MABIT">
+            ✨ Isi Template Awal MABIT (Opsional)
+          </button>
+        </div>
+      </div>
+
+      <form id="itemForm" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="editId" value="" />
+        <div class="form-grid">
+          <div class="col-4">
+            <label for="itemName">Nama Barang / Perlengkapan *</label>
+            <input type="text" id="itemName" placeholder="Contoh: Mic Wireless, Kabel Rol 25m, Terpal..." required />
+          </div>
+          <div class="col-2">
+            <label for="itemQty">Jumlah &amp; Satuan *</label>
+            <input type="text" id="itemQty" placeholder="Contoh: 4 unit / 10 rol" required />
+          </div>
+          <div class="col-3">
+            <label for="itemSeksi">Seksi Penanggung Jawab / Pemakai *</label>
+            <select id="itemSeksi" required>
+              <option value="Sie Perkap & Umum">Sie Perkap &amp; Umum (Lokasi/Listrik/Sound)</option>
+              <option value="Sie Acara & Kajian">Sie Acara &amp; Kajian (MC/Ustadz/Tampilan)</option>
+              <option value="Sie Kesekretariatan">Sie Kesekretariatan (Registrasi/Admin)</option>
+              <option value="Sie Konsumsi">Sie Konsumsi (Ishoma &amp; Sarapan 700 Org)</option>
+              <option value="Sie Fasilitator">Sie Fasilitator (Ice Breaking, Hiking, Outbound)</option>
+              <option value="Sie Dokumentasi">Sie Dokumentasi (Foto/Video/Live)</option>
+              <option value="Keamanan & Parkir">Keamanan, Parkir &amp; Kebersihan</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="itemSesi">Sesi / Waktu Penggunaan *</label>
+            <select id="itemSesi" required>
+              <option value="0. Pra-Acara & Setup Lokasi">0. Pra-Acara &amp; Setup Lokasi</option>
+              <option value="1. Registrasi & Parkir (16.30-17.30)">1. Registrasi &amp; Parkir (16.30–17.30)</option>
+              <option value="2. Maghrib, Qira'ah & Ishoma (17.30-19.20)">2. Maghrib, Qira'ah &amp; Ishoma (17.30–19.20)</option>
+              <option value="3. Pembukaan & Kajian Utama (19.20-21.00)">3. Pembukaan &amp; Kajian Utama (19.20–21.00)</option>
+              <option value="4. Ice Breaking & Tampilan Pemuda (21.00-22.00)">4. Ice Breaking &amp; Tampilan Pemuda (21.00–22.00)</option>
+              <option value="5. Istirahat Malam Edutorium (22.00-03.00)">5. Istirahat Malam Edutorium (22.00–03.00)</option>
+              <option value="6. Qiyamul Lail & Subuh (03.00-04.45)">6. Qiyamul Lail &amp; Subuh (03.00–04.45)</option>
+              <option value="7. Hiking & Sarapan Pagi (04.45-07.00)">7. Hiking &amp; Sarapan Pagi (04.45–07.00)</option>
+              <option value="8. Outbound & Bersih-bersih (07.00-10.30)">8. Outbound &amp; Bersih-bersih (07.00–10.30)</option>
+            </select>
+          </div>
+
+          <div class="col-3">
+            <label for="itemSumber">Sumber Barang</label>
+            <select id="itemSumber">
+              <option value="Inventaris Ponpes MTA">Inventaris Ponpes MTA</option>
+              <option value="Inventaris Pemuda MTA">Inventaris Pemuda MTA</option>
+              <option value="Pinjam Anggota / Cabang">Pinjam Anggota / Cabang</option>
+              <option value="Sewa Vendor">Sewa Vendor</option>
+              <option value="Beli Baru (Anggaran)">Beli Baru (Anggaran)</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="itemStatus">Status Barang</label>
+            <select id="itemStatus">
+              <option value="Belum Siap">Belum Siap</option>
+              <option value="Siap di Lokasi">Siap di Lokasi</option>
+              <option value="Dipinjam / Terpakai">Dipinjam / Terpakai</option>
+              <option value="Sudah Dikembalikan">Sudah Dikembalikan</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="itemNote">Keterangan / PIC / Lokasi Penempatan</label>
+            <input type="text" id="itemNote" placeholder="Contoh: Taruh di Edutorium Putri, PIC: Mas Qois" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;" onclick="resetForm()">Batal Edit</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Simpan ke Checklist</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Toolbar Pengelompokan & Filter -->
+    <div class="toolbar no-print">
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabSesi" onclick="setGroupMode('sesi')">Kelompok Per Sesi</button>
+        <button type="button" class="tab-btn" id="tabSeksi" onclick="setGroupMode('seksi')">Kelompok Per Seksi</button>
+        <button type="button" class="tab-btn" id="tabAll" onclick="setGroupMode('all')">Semua Daftar</button>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="Cari barang / PIC..." oninput="renderList()" />
+        <select id="filterStatus" onchange="renderList()">
+          <option value="">Semua Status</option>
+          <option value="Belum Siap">Belum Siap</option>
+          <option value="Siap di Lokasi">Siap di Lokasi</option>
+          <option value="Dipinjam / Terpakai">Dipinjam / Terpakai</option>
+          <option value="Sudah Dikembalikan">Sudah Dikembalikan</option>
+        </select>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak / PDF</button>
+      </div>
+    </div>
+
+    <!-- Area Daftar Checklist -->
+    <div id="checklistContainer"></div>
+
+    <!-- Backup & Transfer Data antar HP/Laptop -->
+    <div class="backup-bar no-print">
+      <div>
+        💾 <strong>Data tersimpan otomatis di browser perangkat ini.</strong> Gunakan Export/Import JSON untuk berbagi daftar dengan tim perkap lain.
+      </div>
+      <div class="backup-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Export Excel (CSV)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportJSON()">⬇️ Backup JSON</button>
+        <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+          ⬆️ Restore JSON
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        </label>
+        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="clearAllData()">🗑️ Reset Semua</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'mabit_mta_kra_2026_perkap_v1';
+    let items = [];
+    let groupMode = 'sesi'; // 'sesi' | 'seksi' | 'all'
+
+    // Template opsional spesifik berdasarkan proposal & surat sarpras MABIT Pemuda MTA Karanganyar 2026
+    const TEMPLATE_ITEMS = [
+      { name: 'Banner Utama Kajian & Backdrop Panggung', qty: '1 set', seksi: 'Sie Perkap & Umum', sesi: '0. Pra-Acara & Setup Lokasi', sumber: 'Beli Baru (Anggaran)', status: 'Belum Siap', note: 'Anggaran dekorasi Rp 500.000, pasang di Edutorium Putri', done: false },
+      { name: 'Papan Penunjuk Arah (Parkir, Registrasi, Masjid, Edutorium)', qty: '8 lembar', seksi: 'Sie Perkap & Umum', sesi: '0. Pra-Acara & Setup Lokasi', sumber: 'Beli Baru (Anggaran)', status: 'Belum Siap', note: 'Arahkan alur 700 peserta dari halaman parkir', done: false },
+      { name: 'Meja & Kursi Meja Registrasi Peserta', qty: '4 meja, 8 kursi', seksi: 'Sie Kesekretariatan', sesi: '1. Registrasi & Parkir (16.30-17.30)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Penempatan depan pintu masuk Edutorium Putri', done: false },
+      { name: 'Rompi Parkir, Senter Lalu Lintas & Tali Pembatas Area', qty: '6 set', seksi: 'Keamanan & Parkir', sesi: '1. Registrasi & Parkir (16.30-17.30)', sumber: 'Inventaris Pemuda MTA', status: 'Belum Siap', note: 'Halaman Parkir Ponpes MTA Mojogedang', done: false },
+      { name: 'Sound System Masjid Putri & Mic Imam/Qiraah', qty: '1 set', seksi: 'Sie Perkap & Umum', sesi: '2. Maghrib, Qira'ah & Ishoma (17.30-19.20)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Cek baterai mic sebelum Maghrib', done: false },
+      { name: 'Meja Distribusi Konsumsi & Galon Air Minum (700 Peserta)', qty: '6 meja, 15 galon', seksi: 'Sie Konsumsi', sesi: '2. Maghrib, Qira'ah & Ishoma (17.30-19.20)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Siapkan area antrean agar tidak menumpuk', done: false },
+      { name: 'Trash Bag Besar & Keranjang Sampah', qty: '2 pak (20 lbr)', seksi: 'Keamanan & Parkir', sesi: '2. Maghrib, Qira'ah & Ishoma (17.30-19.20)', sumber: 'Beli Baru (Anggaran)', status: 'Belum Siap', note: 'Titik makan Ishoma & sudut Edutorium', done: false },
+      { name: 'Sound System Edutorium, Mixer & 3 Mic Wireless', qty: '1 set', seksi: 'Sie Acara & Kajian', sesi: '3. Pembukaan & Kajian Utama (19.20-21.00)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Untuk MC, Ketua Pemuda Pusat, dan Ustadz Nur Kholid', done: false },
+      { name: 'Meja Narasumber / Podium Kajian & Air Minum Pemateri', qty: '1 set', seksi: 'Sie Acara & Kajian', sesi: '3. Pembukaan & Kajian Utama (19.20-21.00)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Pastikan jarak ke mic pas', done: false },
+      { name: 'Kabel Rol Panjang & Stop Kontak Multi-Lubang', qty: '6 rol', seksi: 'Sie Dokumentasi', sesi: '3. Pembukaan & Kajian Utama (19.20-21.00)', sumber: 'Pinjam Anggota / Cabang', status: 'Belum Siap', note: 'Untuk laptop operator, proyektor & charger kamera', done: false },
+      { name: 'Properti Tampilan Pemuda & Mic Tambahan', qty: '2 unit', seksi: 'Sie Acara & Kajian', sesi: '4. Ice Breaking & Tampilan Pemuda (21.00-22.00)', sumber: 'Inventaris Pemuda MTA', status: 'Belum Siap', note: 'Konfirmasi kebutuhan alat ke penampil', done: false },
+      { name: 'Pembatas Area Tidur & Pengaturan Lampu Malam Edutorium', qty: '1 area', seksi: 'Sie Perkap & Umum', sesi: '5. Istirahat Malam Edutorium (22.00-03.00)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Cek saklar lampu redup & ventilasi', done: false },
+      { name: 'Megaphone / TOA Portable & Senter Jalur Hiking', qty: '3 unit', seksi: 'Sie Fasilitator', sesi: '7. Hiking & Sarapan Pagi (04.45-07.00)', sumber: 'Pinjam Anggota / Cabang', status: 'Belum Siap', note: 'Koordinasi rute pagi dengan Mas Hari Pamungkas', done: false },
+      { name: 'Peralatan Game Outbound & Tali Rafia/Patok', qty: '1 paket', seksi: 'Sie Fasilitator', sesi: '8. Outbound & Bersih-bersih (07.00-10.30)', sumber: 'Inventaris Pemuda MTA', status: 'Belum Siap', note: 'Lokasi di Halaman Masjid Putri', done: false },
+      { name: 'Sapu Lidi, Pel & Alat Kebersihan Pasca Acara', qty: '10 set', seksi: 'Keamanan & Parkir', sesi: '8. Outbound & Bersih-bersih (07.00-10.30)', sumber: 'Inventaris Ponpes MTA', status: 'Belum Siap', note: 'Pastikan seluruh sarpras bersih sebelum serah terima', done: false }
+    ];
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { items = JSON.parse(saved); } catch (e) { items = []; }
+      }
+      renderList();
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      updateStats();
+    }
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const payload = {
+        name: document.getElementById('itemName').value.trim(),
+        qty: document.getElementById('itemQty').value.trim(),
+        seksi: document.getElementById('itemSeksi').value,
+        sesi: document.getElementById('itemSesi').value,
+        sumber: document.getElementById('itemSumber').value,
+        status: document.getElementById('itemStatus').value,
+        note: document.getElementById('itemNote').value.trim()
+      };
+
+      if (!payload.name || !payload.qty) return;
+
+      if (editId) {
+        const idx = items.findIndex(x => x.id === editId);
+        if (idx !== -1) {
+          items[idx] = { ...items[idx], ...payload };
+        }
+      } else {
+        items.unshift({
+          id: uid(),
+          ...payload,
+          done: payload.status === 'Siap di Lokasi' || payload.status === 'Sudah Dikembalikan'
+        });
+      }
+
+      save();
+      resetForm();
+      renderList();
+    }
+
+    function editItem(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('editId').value = item.id;
+      document.getElementById('itemName').value = item.name;
+      document.getElementById('itemQty').value = item.qty;
+      document.getElementById('itemSeksi').value = item.seksi;
+      document.getElementById('itemSesi').value = item.sesi;
+      document.getElementById('itemSumber').value = item.sumber;
+      document.getElementById('itemStatus').value = item.status;
+      document.getElementById('itemNote').value = item.note || '';
+
+      document.getElementById('formTitle').textContent = '✏️ Edit Barang Perlengkapan';
+      document.getElementById('submitBtn').textContent = 'Simpan Perubahan';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('itemForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('formTitle').textContent = '➕ Tambah Barang Perlengkapan';
+      document.getElementById('submitBtn').textContent = 'Simpan ke Checklist';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function toggleDone(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      if (item.done && item.status === 'Belum Siap') {
+        item.status = 'Siap di Lokasi';
+      } else if (!item.done && item.status === 'Siap di Lokasi') {
+        item.status = 'Belum Siap';
+      }
+      save();
+      renderList();
+    }
+
+    function changeStatus(id, newStatus) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      item.done = (newStatus === 'Siap di Lokasi' || newStatus === 'Sudah Dikembalikan');
+      save();
+      renderList();
+    }
+
+    function deleteItem(id) {
+      if (!confirm('Hapus barang ini dari checklist?')) return;
+      items = items.filter(x => x.id !== id);
+      save();
+      renderList();
+    }
+
+    function setGroupMode(mode) {
+      groupMode = mode;
+      document.getElementById('tabSesi').classList.toggle('active', mode === 'sesi');
+      document.getElementById('tabSeksi').classList.toggle('active', mode === 'seksi');
+      document.getElementById('tabAll').classList.toggle('active', mode === 'all');
+      renderList();
+    }
+
+    function getStatusPillClass(status) {
+      if (status === 'Siap di Lokasi') return 'pill-status-siap';
+      if (status === 'Dipinjam / Terpakai') return 'pill-status-pinjam';
+      if (status === 'Sudah Dikembalikan') return 'pill-status-kembali';
+      return 'pill-status-belum';
+    }
+
+    function updateStats() {
+      const total = items.length;
+      const done = items.filter(x => x.done).length;
+      const pending = total - done;
+      const loan = items.filter(x => x.sumber.includes('Pinjam') || x.sumber.includes('Sewa') || x.sumber.includes('Ponpes')).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statDone').textContent = `${done} (${pct}%)`;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statLoan').textContent = loan;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderList() {
+      updateStats();
+      const container = document.getElementById('checklistContainer');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filterStatus = document.getElementById('filterStatus').value;
+
+      const filtered = items.filter(item => {
+        const matchQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.seksi.toLowerCase().includes(query) ||
+          item.sesi.toLowerCase().includes(query) ||
+          (item.note && item.note.toLowerCase().includes(query));
+        const matchStatus = !filterStatus || item.status === filterStatus;
+        return matchQuery && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>${items.length === 0 ? 'Daftar perlengkapan masih kosong' : 'Tidak ada barang yang cocok dengan filter'}</h3>
+            <p>${items.length === 0
+              ? 'Silakan input barang secara manual lewat formulir di atas, atau muat template awal sesuai proposal MABIT Pemuda MTA.'
+              : 'Coba ubah kata kunci pencarian atau filter status.'}</p>
+            ${items.length === 0 ? '<button type="button" class="btn btn-soft" onclick="loadTemplateData()">✨ Muat Contoh Daftar Barang MABIT</button>' : ''}
+          </div>
+        `;
+        return;
+      }
+
+      if (groupMode === 'all') {
+        container.innerHTML = renderGroupCard('Seluruh Daftar Perlengkapan', filtered);
+        return;
+      }
+
+      const keyField = groupMode === 'sesi' ? 'sesi' : 'seksi';
+      const groups = {};
+      filtered.forEach(item => {
+        const k = item[keyField] || 'Lainnya';
+        if (!groups[k]) groups[k] = [];
+        groups[k].push(item);
+      });
+
+      const sortedKeys = Object.keys(groups).sort((a, b) => a.localeCompare(b, 'id'));
+      container.innerHTML = sortedKeys.map(k => renderGroupCard(k, groups[k])).join('');
+    }
+
+    function renderGroupCard(title, list) {
+      const doneCount = list.filter(x => x.done).length;
+      const rows = list.map(item => `
+        <tr class="${item.done ? 'is-done' : ''}">
+          <td class="chk-cell">
+            <input type="checkbox" class="chk-box" ${item.done ? 'checked' : ''} onchange="toggleDone('${item.id}')" aria-label="Tandai ${escapeHtml(item.name)}" />
+          </td>
+          <td class="item-name">
+            <div style="font-weight:700;">${escapeHtml(item.name)}</div>
+            ${item.note ? `<div style="font-size:12px; color:#64748b; margin-top:2px;">📝 ${escapeHtml(item.note)}</div>` : ''}
+          </td>
+          <td style="font-weight:600; white-space:nowrap;">${escapeHtml(item.qty)}</td>
+          <td>
+            <span class="pill ${groupMode === 'sesi' ? 'pill-seksi' : 'pill-sesi'}">
+              ${escapeHtml(groupMode === 'sesi' ? item.seksi : item.sesi)}
+            </span>
+          </td>
+          <td style="font-size:12.5px; color:#475569;">${escapeHtml(item.sumber)}</td>
+          <td>
+            <select class="pill ${getStatusPillClass(item.status)}" style="width:auto; padding:4px 8px; font-size:12px; border:1px solid transparent;" onchange="changeStatus('${item.id}', this.value)">
+              <option value="Belum Siap" ${item.status === 'Belum Siap' ? 'selected' : ''}>Belum Siap</option>
+              <option value="Siap di Lokasi" ${item.status === 'Siap di Lokasi' ? 'selected' : ''}>Siap di Lokasi</option>
+              <option value="Dipinjam / Terpakai" ${item.status === 'Dipinjam / Terpakai' ? 'selected' : ''}>Dipinjam / Terpakai</option>
+              <option value="Sudah Dikembalikan" ${item.status === 'Sudah Dikembalikan' ? 'selected' : ''}>Sudah Dikembalikan</option>
+            </select>
+          </td>
+          <td class="no-print" style="white-space:nowrap; text-align:right;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editItem('${item.id}')" title="Edit">Edit</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="deleteItem('${item.id}')" title="Hapus">✕</button>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <section class="group-card">
+          <div class="group-header">
+            <div class="group-title">${escapeHtml(title)}</div>
+            <div class="group-count">${doneCount} / ${list.length} Siap</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="chk-cell">Cek</th>
+                  <th>Nama Barang &amp; Keterangan</th>
+                  <th>Jumlah</th>
+                  <th>${groupMode === 'sesi' ? 'Seksi Terkait' : 'Sesi Kegiatan'}</th>
+                  <th>Sumber</th>
+                  <th>Status</th>
+                  <th class="no-print" style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function loadTemplateData() {
+      if (items.length > 0 && !confirm('Tambahkan 15 contoh barang standar MABIT ke daftar yang sudah ada?')) return;
+      const added = TEMPLATE_ITEMS.map(t => ({ ...t, id: uid() }));
+      items = [...items, ...added];
+      save();
+      renderList();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'checklist-perkap-mabit-mta-2026.json';
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported)) throw new Error('Format tidak valid');
+          items = imported;
+          save();
+          renderList();
+          alert('Data checklist berhasil dimuat!');
+        } catch (err) {
+          alert('Gagal membaca file JSON. Pastikan file berasal dari hasil Backup JSON halaman ini.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function exportCSV() {
+      if (items.length === 0) return alert('Belum ada data untuk di-export.');
+      const headers = ['Sesi', 'Seksi', 'Nama Barang', 'Jumlah', 'Sumber', 'Status', 'Keterangan'];
+      const lines = [headers.join(',')];
+      items.forEach(it => {
+        const row = [it.sesi, it.seksi, it.name, it.qty, it.sumber, it.status, it.note || '']
+          .map(v => `"${String(v).replace(/"/g, '""')}"`);
+        lines.push(row.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'checklist-perkap-mabit-mta-2026.csv';
+      a.click();
+    }
+
+    function clearAllData() {
+      if (!confirm('Yakin ingin menghapus seluruh daftar perlengkapan? Tindakan ini tidak bisa dibatalkan.')) return;
+      items = [];
+      save();
+      renderList();
+    }
+
+    init();
+  </script>
+</body>
+</html>
