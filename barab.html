@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb"><title>Latihan Sumatif Bahasa Arab — Kelas 6C MIS Munggur</title>
+<link rel="icon" type="image/jpeg" href="icon.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#172033;background:linear-gradient(180deg,#eef7ff,#fff,#effcf4)}
+.top{height:8px;background:linear-gradient(90deg,#2563eb,#7c3aed,#f59e0b,#16a34a)}.wrap{width:min(980px,92%);margin:auto}
+header{padding:24px 0 18px}.hero,.card,.result{background:#fff;border:2px solid #dbeafe;border-radius:24px;box-shadow:0 10px 28px #2563eb18}.hero{padding:20px;display:flex;gap:18px;align-items:center}.logo{width:78px;height:78px;border-radius:20px;object-fit:cover;border:4px solid #dbeafe;background:#fff}.fallback{display:none;width:78px;height:78px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+h1{margin:0;font-size:clamp(25px,5vw,40px);line-height:1.08}.sub{color:#64748b;margin:7px 0 0}.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.badge{padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}.gold{background:#fffbeb;color:#92400e;border-color:#fde68a}.green{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+.intro{margin:16px 0;background:#fff;border-left:6px solid #fbbf24;border-radius:16px;padding:15px 18px;box-shadow:0 6px 20px #0f172a0f}.student{padding:15px;margin-bottom:16px}.student label{display:block;font-weight:800;margin-bottom:7px}.student input{width:100%;padding:12px 14px;border:2px solid #cbd5e1;border-radius:12px;font-size:16px;outline:0}.student input:focus,textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}
+.progressWrap{position:sticky;top:0;z-index:5;background:#f8fbffed;backdrop-filter:blur(8px);padding:9px 0;border-bottom:1px solid #e2e8f0}.pi{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#64748b;margin-bottom:5px}.progress{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:.2s}
+.card{padding:17px;margin:19px 0}.sect{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:21px}.sect span{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:900}.q{padding:16px 0;border-top:1px dashed #cbd5e1}.q:first-of-type{border-top:0}.qt{font-weight:800;line-height:1.65;margin-bottom:10px}.num{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#eff6ff;color:#1e40af;margin-right:6px;font-size:13px}.ar{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;font-size:1.35em;font-weight:700;direction:rtl;unicode-bidi:isolate}.opt{display:flex;gap:9px;align-items:center;padding:10px 11px;margin:7px 0;border:2px solid #e2e8f0;border-radius:11px;cursor:pointer;transition:.15s}.opt:hover{background:#f8fbff;border-color:#93c5fd}.opt input{accent-color:#2563eb}.opt.locked{cursor:default}.opt.correct{background:#dcfce7;border-color:#22c55e;color:#166534}.opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}.opt.reveal{background:#dcfce7;border-color:#22c55e;color:#166534}.answer{width:100%;padding:11px 13px;border:2px solid #cbd5e1;border-radius:12px;font:inherit;outline:0}.answer.correct{background:#dcfce7;border-color:#22c55e;color:#166534}.answer.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}.answer.locked{cursor:default} .lockbtn{margin-top:8px;border:0;border-radius:10px;padding:9px 13px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer}.lockbtn:disabled{background:#94a3b8;cursor:default}.feedback{display:block;margin-top:7px;font-size:13px;font-weight:800}.feedback.correct{color:#16a34a}.feedback.wrong{color:#dc2626}.essay{min-height:105px;resize:vertical}
+.action{position:sticky;bottom:0;padding:11px 0;background:#f8fbffed;backdrop-filter:blur(8px);z-index:4}.btn{width:100%;border:0;border-radius:15px;padding:14px;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px #2563eb40}.result{display:none;padding:20px;margin:20px 0 35px;border-color:#bbf7d0}.result.show{display:block}.score{font-size:52px;font-weight:950;color:#16a34a}.note{padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;color:#78350f;margin-top:13px}footer{text-align:center;color:#64748b;font-size:12px;padding-bottom:30px}
+@media(max-width:600px){.hero{padding:15px;gap:12px}.logo,.fallback{width:63px;height:63px;border-radius:16px}.card{padding:13px}}
+</style></head>
+<body><div class="top"></div>
+<header class="wrap"><div class="hero"><img id="logo" class="logo" src="icon.jpg" alt="Ikon Kelas 6C"><div id="fb" class="fallback">6C</div><div><h1>Latihan Sumatif Bahasa Arab</h1><div class="sub">Kelas 6C • MIS Munggur</div><div class="badges"><span class="badge">Tahun Pelajaran 2026/2027</span><span class="badge gold">45 Soal</span><span class="badge green">Belajar • Berlatih • Siap Ujian</span></div></div></div>
+<div class="intro"><b>Petunjuk:</b> isi nama, lalu kerjakan semua soal sesuai kisi-kisi (<i>As-Sa'ah</i> / Jam &amp; Waktu, <i>Uhibbul Lughatal 'Arabiyyah</i> / Aku Cinta Bahasa Arab, dan <i>Al-Ansyithah</i> / Kegiatan Harian). Sekali menjawab, jawaban langsung dikunci. Pilihan ganda dan isian akan diberi warna hijau jika benar dan merah jika salah. Uraian dikunci untuk diperiksa bersama guru.</div>
+<div class="card student"><label for="nama">Nama Siswa</label><input id="nama" placeholder="Ketik nama lengkap..."></div></header>
+<div class="progressWrap"><div class="wrap"><div class="pi"><span>Progress pengerjaan</span><span id="pt">0 / 45</span></div><div class="progress"><div id="bar" class="bar"></div></div></div></div>
+<main id="app" class="wrap"></main>
+<div class="wrap action"><button class="btn" id="submit">SELESAI &amp; LIHAT NILAI</button></div>
+<section id="result" class="wrap result"><h2>Hasil Latihan</h2><div id="who"></div><div id="score" class="score">0</div><div id="detail"></div><div class="note">Nilai otomatis dihitung dari 40 soal objektif: 30 pilihan ganda + 10 isian. Nomor 41–45 adalah uraian, sudah dikunci setelah dijawab, tetapi tetap perlu dinilai manual oleh guru.</div></section>
+<footer class="wrap">Kelas 6C MIS Munggur • Bahasa Arab • Asesmen Sumatif Akhir Semester Gasal</footer>
+<script>
+const pg=[
+['Lengkapilah kalimat berikut: <span class="ar">فِي الْيَوْمِ وَاللَّيْلَةِ ... سَاعَةً</span>',['اِثْنَتَا عَشْرَةَ','أَرْبَعٌ وَعِشْرُونَ','سِتُّونَ','ثَلَاثُونَ'],true],
+['<span class="ar">كَمِ السَّاعَةُ الْآنَ؟</span> (02:50) Ungkapan yang tepat untuk waktu tersebut adalah ....',['السَّاعَةُ الثَّانِيَةُ وَالنِّصْفُ','السَّاعَةُ الثَّالِثَةُ إِلَّا عَشْرَ دَقَائِقَ','السَّاعَةُ الثَّانِيَةُ وَعَشْرُ دَقَائِقَ','السَّاعَةُ الثَّالِثَةُ تَمَامًا'],true],
+['<span class="ar">أَسْتَيْقِظُ مِنَ النَّوْمِ فِي السَّاعَةِ الرَّابِعَةِ ....</span> (04.00 pagi)',['صَبَاحًا','نَهَارًا','مَسَاءً','لَيْلًا'],true],
+['<span class="ar">فِي السَّاعَةِ سِتُّونَ ....</span> Kata yang tepat untuk melengkapi titik-titik adalah ....',['ثَانِيَةً','دَقِيقَةً','يَوْمًا','شَهْرًا'],true],
+['<span class="ar">أَذْهَبُ إِلَى الْمَدْرَسَةِ فِي (السَّاعَةِ) السَّادِسَةِ.</span> Arti kata yang berada dalam kurung adalah ....',['menit','detik','jam / pukul','hari'],false],
+['Pukul 05.00 tepat dalam bahasa Arab disebut ....',['السَّاعَةُ الرَّابِعَةُ تَمَامًا','السَّاعَةُ الْخَامِسَةُ تَمَامًا','السَّاعَةُ السَّادِسَةُ تَمَامًا','السَّاعَةُ السَّابِعَةُ تَمَامًا'],true],
+['Arti kata <span class="ar">السَّاعَةُ</span> dalam bahasa Indonesia adalah ....',['kalender','jam / waktu','jadwal','menit'],false],
+['<span class="ar">السَّاعَةُ ... الْجِدَارِ.</span> Huruf jar yang tepat untuk melengkapi kalimat di samping adalah ....',['فِي','عَلَى','إِلَى','مِنْ'],true],
+['<span class="ar">دَخَلَ أَحْمَدُ إِلَى الْفَصْلِ فِي السَّاعَةِ ....</span> Waktu yang logis untuk masuk kelas pada pagi hari adalah ....',['السَّابِعَةِ صَبَاحًا','الثَّانِيَةِ عَشْرَةَ لَيْلًا','التَّاسِعَةِ مَسَاءً','الْخَامِسَةِ مَسَاءً'],true],
+['<span class="ar">أُصَلِّي الصُّبْحَ فِي السَّاعَةِ ....</span> Waktu yang tepat untuk melaksanakan salat Subuh adalah ....',['الرَّابِعَةِ وَالنِّصْفِ صَبَاحًا','الثَّانِيَةِ عَشْرَةَ نَهَارًا','السَّادِسَةِ مَسَاءً','الثَّامِنَةِ لَيْلًا'],true],
+['<span class="ar">نَزَلَ الْقُرْآنُ الْكَرِيمُ بِاللُّغَةِ ....</span>',['الْإِنْدُونِيسِيَّةِ','الْإِنْجِلِيزِيَّةِ','الْعَرَبِيَّةِ','الْيَابَانِيَّةِ'],true],
+['<span class="ar">يُحِبُّ الْمُسْلِمُ ....</span> Objek yang tepat untuk melengkapi kalimat tersebut adalah ....',['اللُّغَةُ الْعَرَبِيَّةُ','اللُّغَةِ الْعَرَبِيَّةِ','اللُّغَةَ الْعَرَبِيَّةَ','لُغَةٌ عَرَبِيَّةٌ'],true],
+['<span class="ar">هَلْ تُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ؟ نَعَمْ، ... اللُّغَةَ الْعَرَبِيَّةَ.</span>',['تُحِبُّ','يُحِبُّ','أُحِبُّ','نُحِبُّ'],true],
+['Arti dari kata kerja mudhari’ <span class="ar">يَكْتُبُ</span> dalam bahasa Indonesia adalah ....',['dia (lk) membaca','dia (lk) menulis','dia (lk) duduk','dia (lk) mendengar'],false],
+['<span class="ar">الْقُرْآنُ وَالْحَدِيثُ بِاللُّغَةِ ....</span>',['الْعَرَبِيَّةِ','الْعِبْرِيَّةِ','الْفَارِسِيَّةِ','الْمَلَايُوِيَّةِ'],true],
+['<span class="ar">الدُّعَاءُ فِي الصَّلَاةِ بِاللُّغَةِ ....</span>',['الْجَاوِيَّةِ','الْعَرَبِيَّةِ','الْإِنْدُونِيسِيَّةِ','السُّنْدَانِيَّةِ'],true],
+['<span class="ar">لُغَةُ الْمَلَائِكَةِ فِي الْقَبْرِ هِيَ ....</span>',['اللُّغَةُ الْإِنْجِلِيزِيَّةُ','اللُّغَةُ الْعَرَبِيَّةُ','اللُّغَةُ الْإِنْدُونِيسِيَّةُ','اللُّغَةُ الصِّينِيَّةُ'],true],
+['Terjemahan bahasa Indonesia dari frasa <span class="ar">اللُّغَةُ الْعَرَبِيَّةُ</span> adalah ....',['Bahasa Inggris','Bahasa Indonesia','Bahasa Arab','Bahasa Daerah'],false],
+['Terjemahan bahasa Arab dari kalimat <i>"Saya suka Bahasa Arab"</i> adalah ....',['أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ','تُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ','يُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ','نُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ'],true],
+['<span class="ar">مَا لُغَةُ كِتَابِ الْمُسْلِمِ؟</span> Jawaban yang tepat adalah ....',['لُغَتُهُ الْإِنْدُونِيسِيَّةُ','لُغَتُهُ الْعَرَبِيَّةُ','لُغَتُهُ الْإِنْجِلِيزِيَّةُ','لُغَتُهُ الْيَابَانِيَّةُ'],true],
+['<span class="ar">يُحِبُّ اللهُ وَلَدًا ....</span> Kata sifat terpuji (rajin) yang tepat untuk melengkapi kalimat tersebut adalah ....',['كَسْلَانًا','نَشِيطًا','غَضْبَانًا','بَخِيلًا'],true],
+['<span class="ar">أَسْتَيْقِظُ مِنَ النَّوْمِ ... بَاكِرًا.</span> Keterangan waktu pagi hari yang tepat adalah ....',['لَيْلًا','مَسَاءً','صَبَاحًا','نَهَارًا'],true],
+['<span class="ar">أَنَا ... الْكِتَابَ فِي الْمَكْتَبَةِ.</span> Fi’il yang tepat (membaca) untuk melengkapi kalimat tersebut adalah ....',['أَكْتُبُ','أَقْرَأُ','أَلْعَبُ','أَنَامُ'],true],
+['Arti dari kalimat <span class="ar">أَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ</span> adalah ....',['Saya membaca buku pelajaran','Saya mengerjakan pekerjaan rumah (PR)','Saya pergi ke sekolah','Saya menyapu halaman rumah'],false],
+['Terjemahan bahasa Arab dari kalimat <i>"Saya menulis pelajaran"</i> adalah ....',['أَقْرَأُ الدَّرْسَ','أَكْتُبُ الدَّرْسَ','أَفْهَمُ الدَّرْسَ','أَسْمَعُ الدَّرْسَ'],true],
+['Padanan kata bahasa Arab dari kata <i>"kegiatan"</i> (bentuk jamak) adalah ....',['أَدَوَاتٌ','أَنْشِطَةٌ','مَلَابِسُ','كُتُبٌ'],true],
+['Arti dari kata <span class="ar">أَكْتُبُ</span> yang sesuai dengan subjeknya adalah ....',['Kamu menulis','Dia menulis','Saya menulis','Kami menulis'],false],
+['Terjemahan bahasa Arab dari frasa <i>"Saya belajar"</i> adalah ....',['أُعَلِّمُ','أَتَعَلَّمُ','يَتَعَلَّمُ','تَتَعَلَّمُ'],true],
+['Susunan kalimat bahasa Arab yang tepat untuk <i>"Saya membaca buku"</i> adalah ....',['أَكْتُبُ الْكِتَابَ','أَقْرَأُ الْكِتَابَ','أَحْمِلُ الْكِتَابَ','أَفْتَحُ الْكِتَابَ'],true],
+['<span class="ar">بَعْدَ الرُّجُوعِ مِنَ الْمَدْرَسَةِ، أَنَا ... مَلَابِسِي فِي الْبَيْتِ.</span> Kata kerja yang tepat (mengganti) adalah ....',['أَغْسِلُ','أُبَدِّلُ','أَشْتَرِي','أَلْبَسُ'],true]
+];
+const key='BBABCBBBAACCCBABBCABBCBBBBCBBB';
+const isian=[
+['<span class="ar">فِي الْيَوْمِ وَاللَّيْلَةِ ... سَاعَةً.</span> (Tuliskan bilangan jam dalam bahasa Arab)',['أربع وعشرون','أَرْبَعٌ وَعِشْرُونَ','اربع وعشرون','24']],
+['<span class="ar">أُصَلِّي الْمَغْرِبَ فِي السَّاعَةِ ... مَسَاءً.</span> (Pukul 06.00 sore dalam bahasa Arab)',['السادسة','السَّادِسَةِ','السادسه']],
+['Format waktu <b>03:30</b> dalam bahasa Arab menggunakan kata <span class="ar">وَالنِّصْفُ</span> adalah <span class="ar">السَّاعَةُ ....</span>',['الثالثة والنصف','الثَّالِثَةُ وَالنِّصْفُ','الثالثه والنصف']],
+['Arti kata <span class="ar">السَّاعَةُ</span> dalam bahasa Indonesia adalah ....',['jam','waktu','pukul']],
+['Arti kata <span class="ar">دَقِيقَةٌ</span> dalam bahasa Indonesia adalah ....',['menit']],
+['<span class="ar">أَنَا ... اللُّغَةَ الْعَرَبِيَّةَ.</span> (Kata kerja "suka" untuk subjek saya)',['أحب','أُحِبُّ','احب']],
+['<span class="ar">أَقْرَأُ الْقُرْآنَ بَعْدَ الصَّلَاةِ.</span> Arti kata <span class="ar">أَقْرَأُ</span> adalah ....',['saya membaca','membaca']],
+['Lengkapilah potongan ayat QS. Yusuf: 2 berikut: <span class="ar">إِنَّا أَنْزَلْنَاهُ قُرْآنًا ... لَعَلَّكُمْ تَعْقِلُونَ</span>',['عربيا','عَرَبِيًّا']],
+['<span class="ar">أُصَلِّي الصُّبْحَ ... الْمَسْجِدِ.</span> (Huruf jar "di")',['في','فِي']],
+['<span class="ar">أَنَا تِلْمِيذٌ ... فِي الْمَدْرَسَةِ.</span> (Kata sifat "rajin" untuk laki-laki)',['نشيط','نَشِيطٌ']]
+];
+const uraian=[
+'Terjemahkan kedua kosakata bahasa Arab berikut ke dalam bahasa Indonesia: <span class="ar">السَّاعَةُ</span> dan <span class="ar">دَقِيقَةٌ</span>!',
+'Buatlah kalimat sempurna (<i>jumlah mufidah</i>) dalam bahasa Arab menggunakan dua kata/frasa berikut: <span class="ar">أُحِبُّ</span> dan <span class="ar">الْأَنْشِطَةُ الْمَنْزِلِيَّةُ</span>!',
+'Susunlah kata-kata acak berikut menjadi kalimat bahasa Arab yang padu dan benar: <span class="ar">الْعَرَبِيَّةُ - الْقُرْآنِ - اللُّغَةُ - هُوَ</span> (atau <span class="ar">لُغَةُ الْقُرْآنِ هِيَ اللُّغَةُ الْعَرَبِيَّةُ</span>)!',
+'Tuliskan jawaban lengkap sesuai kaidah bahasa Arab untuk pertanyaan berikut: <span class="ar">هَلْ تُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ؟</span>',
+'Terjemahkan kalimat berikut ke dalam bahasa Arab dengan struktur yang benar: <i>"Saya adalah murid rajin di sekolah"</i>!'
+];
+const letters=['A','B','C','D'];
+const app=document.getElementById('app');
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+let html='<section class="card"><h2 class="sect"><span>A</span>Pilihan Ganda</h2>';
+pg.forEach((x,i)=>{
+  let n=i+1;
+  html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${x[0]}</div>`;
+  x[1].forEach((o,j)=>{
+    const optHtml=x[2]?`<span class="ar">${o}</span>`:esc(o);
+    html+=`<label class="opt"><input type="radio" name="q${n}" value="${letters[j]}"> <span>${letters[j]}. ${optHtml}</span></label>`;
+  });
+  html+='</div>';
+});
+html+='</section>';
+html+='<section class="card"><h2 class="sect"><span>B</span>Isian</h2>';
+isian.forEach((x,i)=>{let n=i+31;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${x[0]}</div><input class="answer" data-q="${n}" placeholder="Tulis jawaban (Arab atau Latin sesuai petunjuk)..." autocomplete="off"><button class="lockbtn" type="button" data-lock="${n}">Kunci Jawaban</button><span class="feedback" data-feedback="${n}"></span></div>`});html+='</section>';
+html+='<section class="card"><h2 class="sect"><span>C</span>Uraian</h2>';
+uraian.forEach((x,i)=>{let n=i+41;html+=`<div class="q"><div class="qt"><span class="num">${n}</span>${x}</div><textarea class="answer essay" data-q="${n}" placeholder="Tulis jawabanmu..."></textarea><button class="lockbtn" type="button" data-lock="${n}">Kunci Jawaban</button><span class="feedback" data-feedback="${n}"></span></div>`});html+='</section>';app.innerHTML=html;
+
+function norm(s){
+  return s.toLowerCase()
+    .replace(/[ً-ٰٟ]/g,'')
+    .replace(/[أإآ]/g,'ا')
+    .replace(/ة/g,'ه')
+    .replace(/ى/g,'ي')
+    .replace(/[.,!?;:()'"“”؟،]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+let locked=new Set();
+function progress(){
+  const d=locked.size;
+  document.getElementById('pt').textContent=`${d} / 45`;
+  document.getElementById('bar').style.width=(d/45*100)+'%';
+}
+
+function lockQuestion(n, requireNonEmpty=true){
+  if(locked.has(n)) return false;
+  const field=document.querySelector(`[data-q="${n}"]`);
+  const btn=document.querySelector(`[data-lock="${n}"]`);
+  if(!field) return false;
+  if(!field.value.trim()){
+    if(requireNonEmpty) field.focus();
+    return false;
+  }
+  field.disabled=true;
+  if(btn) btn.disabled=true;
+  locked.add(n);
+  const feedback=document.querySelector(`[data-feedback="${n}"]`);
+  if(n<=40){
+    const item=isian[n-31];
+    const v=norm(field.value);
+    const ok=item[1].some(k=>v===norm(k)||v.includes(norm(k)));
+    field.classList.add(ok?'correct':'wrong');
+    if(feedback){
+      feedback.innerHTML=ok?'Benar':'Salah (Kunci: '+item[1][0]+')';
+      feedback.classList.add(ok?'correct':'wrong');
+    }
+  }else if(feedback){
+    feedback.textContent='Jawaban dikunci. Periksa uraian bersama guru.';
+    feedback.classList.add('correct');
+  }
+  progress();
+  return true;
+}
+
+// Pilihan ganda: satu klik langsung mengunci jawaban.
+document.querySelectorAll('.opt input').forEach(input=>{
+  input.addEventListener('change',()=>{
+    const q=input.name.slice(1);
+    if(locked.has(Number(q))) return;
+    const n=Number(q);
+    const correct=key[n-1]===input.value;
+    const labels=document.querySelectorAll(`input[name=q${q}]`);
+    labels.forEach(r=>{
+      r.disabled=true;
+      const label=r.closest('.opt');
+      label.classList.add('locked');
+      if(r.value===key[n-1]) label.classList.add('reveal');
+    });
+    const selectedLabel=input.closest('.opt');
+    if(correct) selectedLabel.classList.add('correct');
+    else selectedLabel.classList.add('wrong');
+    locked.add(n);
+    progress();
+  });
+});
+
+// Isian dan uraian: jawaban dikunci lewat tombol agar sekali dinilai tidak bisa diubah.
+document.querySelectorAll('.lockbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const n=Number(btn.dataset.lock);
+    lockQuestion(n, true);
+  });
+});
+
+// Nama siswa tidak dihitung sebagai soal.
+document.getElementById('submit').onclick=()=>{
+  isian.forEach((x,i)=>lockQuestion(i+31, false));
+  uraian.forEach((x,i)=>lockQuestion(i+41, false));
+
+  let c=0, answeredObjective=0;
+  for(let i=1;i<=30;i++){
+    const e=document.querySelector(`input[name=q${i}]:checked`);
+    if(e && locked.has(i)){answeredObjective++;if(e.value===key[i-1])c++;}
+  }
+  isian.forEach((x,i)=>{
+    const n=i+31, e=document.querySelector(`[data-q="${n}"]`), v=norm(e.value);
+    if(v && locked.has(n)){answeredObjective++;if(x[1].some(k=>v===norm(k)||v.includes(norm(k))))c++;}
+  });
+  const score=Math.round(c/40*100);
+  const name=document.getElementById('nama').value.trim()||'Siswa';
+  const salah=answeredObjective-c;
+  document.getElementById('who').innerHTML=`<b>${esc(name)}</b><br><span style="color:#64748b">Nilai otomatis dari 40 soal objektif.</span>`;
+  document.getElementById('score').textContent=score;
+  document.getElementById('detail').innerHTML=`<b style="color:#16a34a">${c} benar</b> • <b style="color:#dc2626">${salah} salah</b> • ${40-answeredObjective} belum dijawab dari 40 soal objektif.`;
+  const r=document.getElementById('result');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+};
+
+const logo=document.getElementById('logo');logo.onerror=()=>{logo.style.display='none';document.getElementById('fb').style.display='flex'};progress();
+</script></body></html>
