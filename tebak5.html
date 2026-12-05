@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trik Tebak Angka 5</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent-bg: #eff6ff;
+            --accent-border: #bfdbfe;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 28px;
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .num-btn {
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .num-btn:hover {
+            border-color: var(--primary);
+            background: var(--accent-bg);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .num-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .steps-container {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .steps-container.visible {
+            display: flex;
+        }
+
+        .step-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.35s ease;
+        }
+
+        .step-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .step-label span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .step-calc {
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary);
+            background: var(--accent-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--accent-border);
+        }
+
+        .result-box {
+            margin-top: 8px;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.4s ease;
+        }
+
+        .result-box.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .result-box .title {
+            font-size: 0.85rem;
+            color: #166534;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-box .final-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--success);
+            margin: 4px 0;
+        }
+
+        .result-box .formula-note {
+            font-size: 0.82rem;
+            color: #15803d;
+        }
+
+        .reset-btn {
+            margin-top: 16px;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Trik Tebak Angka 5</h1>
+    <p class="subtitle">Pilih salah satu angka dari 1 sampai 9 di bawah ini</p>
+
+    <div class="number-grid" id="numberGrid">
+        <!-- Tombol 1-9 dibuat otomatis lewat JS -->
+    </div>
+
+    <div class="steps-container" id="stepsContainer">
+        <div class="step-card" id="step1">
+            <div class="step-label">
+                1. Angka pilihan awal (x)
+                <span>Angka yang kamu pilih</span>
+            </div>
+            <div class="step-calc" id="calc1">-</div>
+        </div>
+
+        <div class="step-card" id="step2">
+            <div class="step-label">
+                2. Kalikan dengan 2
+                <span>Rumus: 2 × x</span>
+            </div>
+            <div class="step-calc" id="calc2">-</div>
+        </div>
+
+        <div class="step-card" id="step3">
+            <div class="step-label">
+                3. Tambahkan 10
+                <span>Rumus: (2 × x) + 10</span>
+            </div>
+            <div class="step-calc" id="calc3">-</div>
+        </div>
+
+        <div class="step-card" id="step4">
+            <div class="step-label">
+                4. Bagi dengan 2
+                <span>Rumus: ((2 × x) + 10) ÷ 2</span>
+            </div>
+            <div class="step-calc" id="calc4">-</div>
+        </div>
+
+        <div class="step-card" id="step5">
+            <div class="step-label">
+                5. Kurangi angka awal
+                <span>Rumus: Hasil − x</span>
+            </div>
+            <div class="step-calc" id="calc5">-</div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="title">Hasil Akhir Selalu</div>
+            <div class="final-number">5</div>
+            <div class="formula-note" id="formulaNote">((2x + 10) ÷ 2) - x = 5</div>
+        </div>
+
+        <button class="reset-btn" onclick="resetGame()">Pilih Angka Lain</button>
+    </div>
+</div>
+
+<script>
+    const grid = document.getElementById('numberGrid');
+    const stepsContainer = document.getElementById('stepsContainer');
+    let timers = [];
+
+    // Membuat tombol 1 sampai 9
+    for (let i = 1; i <= 9; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'num-btn';
+        btn.textContent = i;
+        btn.onclick = () => selectNumber(i, btn);
+        grid.appendChild(btn);
+    }
+
+    function clearTimers() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+    }
+
+    function selectNumber(x, selectedBtn) {
+        clearTimers();
+
+        // Highlight tombol aktif
+        document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+        selectedBtn.classList.add('active');
+
+        // Sembunyikan kartu terlebih dahulu untuk animasi ulang
+        const cards = document.querySelectorAll('.step-card');
+        const resultBox = document.getElementById('resultBox');
+        cards.forEach(c => c.classList.remove('show'));
+        resultBox.classList.remove('show');
+
+        stepsContainer.classList.add('visible');
+
+        // Perhitungan rumus
+        const step2Val = x * 2;
+        const step3Val = step2Val + 10;
+        const step4Val = step3Val / 2;
+        const step5Val = step4Val - x;
+
+        // Isi teks perhitungan
+        document.getElementById('calc1').textContent = `${x}`;
+        document.getElementById('calc2').textContent = `2 × ${x} = ${step2Val}`;
+        document.getElementById('calc3').textContent = `${step2Val} + 10 = ${step3Val}`;
+        document.getElementById('calc4').textContent = `${step3Val} ÷ 2 = ${step4Val}`;
+        document.getElementById('calc5').textContent = `${step4Val} - ${x} = ${step5Val}`;
+        document.getElementById('formulaNote').textContent = `((2(${x}) + 10) ÷ 2) - ${x} = ${step5Val}`;
+
+        // Tampilkan tahapan secara berurutan
+        cards.forEach((card, index) => {
+            const t = setTimeout(() => {
+                card.classList.add('show');
+            }, index * 250);
+            timers.push(t);
+        });
+
+        const finalTimer = setTimeout(() => {
+            resultBox.classList.add('show');
+        }, cards.length * 250 + 100);
+        timers.push(finalTimer);
+    }
+
+    function resetGame() {
+        clearTimers();
+        document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.step-card').forEach(c => c.classList.remove('show'));
+        document.getElementById('resultBox').classList.remove('show');
+        stepsContainer.classList.remove('visible');
+    }
+</script>
+
+</body>
+</html>
